@@ -1,5 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --surface-paper: #FAF7F2;
+  --surface-stone: #F1EBE1;
+  --surface-card: #FFFDF9;
+  --ink-primary: #231F1C;
+  --ink-secondary: #5C5349;
+  --ink-muted: #82776B;
+  --border-warm: #E4DBCD;
+  --accent-seal: #A63D2F;
+  --accent-seal-dark: #883024;
+  --accent-leaf: #4A6B53;
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+.font-editorial {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
