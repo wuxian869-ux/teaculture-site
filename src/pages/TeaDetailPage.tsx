@@ -127,8 +127,8 @@ export function TeaDetailPage() {
                   alt={currentImage.caption}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161210]/90 via-[#161210]/45 to-transparent px-4 py-3">
-                  <p className="text-xs text-[#E8DDD0]">{currentImage.caption}</p>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#120E0C]/95 via-[#120E0C]/75 to-transparent px-4 pt-8 pb-3">
+                  <p className="text-xs text-[#F5EFE6]">{currentImage.caption}</p>
                 </div>
               </div>
 

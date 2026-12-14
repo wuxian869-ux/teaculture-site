@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Flame, Compass, Sparkles, Clock } from 'lucide-react'
+import { ArrowRight, Flame, Compass, Clock } from 'lucide-react'
 import {
   brandSignature,
   getMonographTeas,
@@ -35,10 +35,9 @@ export function HomePage() {
 
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-16 sm:pb-18">
           <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#27201B]/90 border border-[#4F4238] text-xs text-[#E2AB5E]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{brandSignature.name} · {brandSignature.slogan}</span>
-            </div>
+            <p className="text-xs tracking-[0.18em] text-[#E2AB5E]">
+              {brandSignature.name} · {brandSignature.slogan}
+            </p>
             <h1 className="font-editorial text-3xl sm:text-5xl font-semibold tracking-tight leading-tight text-[#FCF8F0]">
               夜读陈茶，一席温润
             </h1>
@@ -61,12 +60,9 @@ export function HomePage() {
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1F1915] via-[#1F1915]/25 to-transparent" />
-                  <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#6B2D1F]/90 text-[#F8E7CE] border border-[#A84A36]/60">
+                  <div className="absolute top-3 left-3">
+                    <span className="px-2.5 py-0.5 rounded text-[11px] font-medium bg-[#161210]/80 text-[#F8E7CE] border border-[#4F4238]">
                       深度茶品志
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#161210]/75 text-[#E2AB5E] border border-[#4F4238]">
-                      后发酵黑茶
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-4 right-4">

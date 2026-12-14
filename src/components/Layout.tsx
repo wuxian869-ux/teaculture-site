@@ -17,7 +17,7 @@ export function Layout({ children }: LayoutProps) {
   }, [pathname])
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-2.5 py-1.5 rounded-md text-sm transition-colors ${
+    `px-2 sm:px-2.5 py-1.5 rounded-md text-xs sm:text-sm whitespace-nowrap transition-colors ${
       isActive
         ? 'text-[#E2AB5E] bg-[#2D241E]'
         : 'text-[#C8BDB0] hover:text-[#F5EFE6] hover:bg-[#27201B]'
@@ -44,10 +44,10 @@ export function Layout({ children }: LayoutProps) {
             </div>
           </Link>
 
-          <nav aria-label="主导航" className="flex items-center gap-1 sm:gap-2">
-            <NavLink to="/" end className={navLinkClass}>
+          <nav aria-label="主导航" className="flex items-center gap-1 sm:gap-2 shrink-0">
+            <NavLink to="/" end className={({ isActive }) => `hidden sm:inline-flex ${navLinkClass({ isActive })}`}>
               <span className="inline-flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 hidden sm:inline" />
+                <BookOpen className="w-3.5 h-3.5" />
                 茶志
               </span>
             </NavLink>
@@ -60,14 +60,14 @@ export function Layout({ children }: LayoutProps) {
             <NavLink
               to="/brew"
               className={({ isActive }) =>
-                `ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                `ml-0.5 sm:ml-1 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border whitespace-nowrap shrink-0 transition-colors ${
                   isActive
                     ? 'bg-[#C88A3B] text-[#161210] border-[#E2AB5E]'
                     : 'bg-[#27201B] text-[#E2AB5E] border-[#664A27] hover:bg-[#332922] hover:border-[#C88A3B]'
                 }`
               }
             >
-              <Flame className="w-3.5 h-3.5" />
+              <Flame className="w-3.5 h-3.5 shrink-0" />
               <span>茶席计时</span>
             </NavLink>
           </nav>

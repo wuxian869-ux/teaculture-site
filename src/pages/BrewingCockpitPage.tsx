@@ -336,12 +336,12 @@ export function BrewingCockpitPage() {
                 </button>
               )}
 
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => setSession((prev) => nextInfusion(prev))}
                   disabled={isSessionFinished}
-                  className="py-2.5 px-3 rounded-xl bg-[#27201B] hover:bg-[#322922] disabled:opacity-40 border border-[#3E3229] text-xs sm:text-sm text-[#E5D7C6] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="py-2.5 px-2 rounded-xl bg-[#27201B] hover:bg-[#322922] disabled:opacity-40 border border-[#3E3229] text-xs sm:text-sm text-[#E5D7C6] inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   <SkipForward className="w-4 h-4 text-[#E2AB5E]" />
                   <span>下一泡</span>
@@ -349,17 +349,17 @@ export function BrewingCockpitPage() {
                 <button
                   type="button"
                   onClick={() => setSession((prev) => resetCurrentStep(prev))}
-                  className="py-2.5 px-3 rounded-xl bg-[#27201B] hover:bg-[#322922] border border-[#3E3229] text-xs sm:text-sm text-[#E5D7C6] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="py-2.5 px-2 rounded-xl bg-[#27201B] hover:bg-[#322922] border border-[#3E3229] text-xs sm:text-sm text-[#E5D7C6] inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#C8BDB0]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#C8BDB0] shrink-0" />
                   <span>重置本泡</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setSession((prev) => resetSession(prev))}
-                  className="py-2.5 px-3 rounded-xl bg-[#27201B] hover:bg-[#322922] border border-[#3E3229] text-xs sm:text-sm text-[#C8BDB0] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="py-2.5 px-2 rounded-xl bg-[#27201B] hover:bg-[#322922] border border-[#3E3229] text-xs sm:text-sm text-[#C8BDB0] inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                   <span>全部重置</span>
                 </button>
               </div>
