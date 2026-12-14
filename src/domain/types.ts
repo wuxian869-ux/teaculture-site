@@ -24,6 +24,7 @@ export interface TeaCategory {
   fermentationLevel: string
   fermentationPercent: number
   nature: string
+  suitableFor: string
   summary: string
   signatureColor: string
   coverImage: string

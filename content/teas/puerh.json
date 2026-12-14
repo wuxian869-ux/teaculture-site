@@ -9,15 +9,15 @@
   "galleryImages": [
     {
       "src": "./images/teas/puerh.jpg",
-      "caption": "传统棉纸包裹的 357 克紧压普洱七子饼"
+      "caption": "云南大叶种普洱裸饼、撬散茶块与红亮茶汤"
     },
     {
       "src": "./images/teas/puerh-liquor.jpg",
-      "caption": "冲泡后的明亮茶汤与叶底层次"
+      "caption": "生普金黄透亮与熟普红浓明亮的汤色对照"
     },
     {
       "src": "./images/teas/brewing-gongfu.jpg",
-      "caption": "盖碗冲泡呈现的茶汤通透度"
+      "caption": "白瓷盖碗功夫泡出汤与公道杯汤色呈现"
     }
   ],
   "flavorTags": ["回甘生津", "山野花蜜", "陈香", "糯甜米汤感", "枣香", "喉韵深长"],
