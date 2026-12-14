@@ -1,5 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --color-walnut-950: #161210;
+  --color-walnut-900: #1D1714;
+  --color-walnut-800: #27201B;
+  --color-walnut-700: #382E27;
+  --color-walnut-600: #4F4238;
+
+  --color-linen-50: #FCF9F4;
+  --color-linen-100: #F6F0E6;
+  --color-linen-200: #EAE0D0;
+  --color-linen-300: #D8CBB7;
+
+  --color-amber-tea: #C88A3B;
+  --color-amber-glow: #E2AB5E;
+  --color-mahogany: #8C3B2B;
+  --color-mahogany-deep: #6B2D1F;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
 :root {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  color-scheme: dark light;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal scrollbar hiding for mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
