@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dark",
+    "name": "黑茶",
+    "englishName": "Dark Tea",
+    "fermentationLevel": "后发酵（微生物转化）",
+    "fermentationPercent": 90,
+    "nature": "温和醇厚，越陈越香",
+    "summary": "经渥堆或自然陈化形成独特微生物后发酵风味，汤色红浓明亮、茶性温和，耐泡且适合闷泡与煮饮。本期已深度收录六堡茶与普洱茶两篇专题茶品志。",
+    "signatureColor": "#6B2D1F",
+    "coverImage": "./images/teas/liubao.jpg",
+    "featuredTeaSlugs": ["liubao", "puerh"]
+  },
+  {
+    "id": "green",
+    "name": "绿茶",
+    "englishName": "Green Tea",
+    "fermentationLevel": "不发酵",
+    "fermentationPercent": 0,
+    "nature": "清鲜甘爽，偏清凉",
+    "summary": "以高温杀青钝化酶活性，完整保留鲜叶的翠绿与豆香、栗香或嫩兰香，讲究低温轻注与鲜爽茶汤。",
+    "signatureColor": "#4A7C59",
+    "coverImage": "./images/teas/green-tea.jpg",
+    "featuredTeaSlugs": ["longjing"]
+  },
+  {
+    "id": "white",
+    "name": "白茶",
+    "englishName": "White Tea",
+    "fermentationLevel": "轻微发酵",
+    "fermentationPercent": 10,
+    "nature": "新茶清润，老茶温醇",
+    "summary": "不炒不揉、自然萎凋干燥，留住满披白毫与天然清甜；新茶毫香清鲜，陈放数年后转化为枣香与药香。",
+    "signatureColor": "#8C8A78",
+    "coverImage": "./images/teas/white-tea.jpg",
+    "featuredTeaSlugs": ["fuding-white"]
+  },
+  {
+    "id": "yellow",
+    "name": "黄茶",
+    "englishName": "Yellow Tea",
+    "fermentationLevel": "轻发酵（闷黄）",
+    "fermentationPercent": 15,
+    "nature": "清和甜润，少苦涩",
+    "summary": "在绿茶基础上增加独特「闷黄」工序，促使叶绿素适度转化，呈现出黄叶黄汤、滋味比绿茶更显醇和甜滑。",
+    "signatureColor": "#C49A3A",
+    "coverImage": "./images/teas/yellow-tea.jpg",
+    "featuredTeaSlugs": ["junshan-yinzhen"]
+  },
+  {
+    "id": "oolong",
+    "name": "青茶（乌龙茶）",
+    "englishName": "Oolong Tea",
+    "fermentationLevel": "半发酵",
+    "fermentationPercent": 50,
+    "nature": "香高韵长，平和居中",
+    "summary": "经做青摇青形成「绿叶红镶边」，兼具绿茶之清香与红茶之醇厚，岩茶重炭焙岩韵，清香型重高扬花香。",
+    "signatureColor": "#9C5B2B",
+    "coverImage": "./images/teas/oolong-tea.jpg",
+    "featuredTeaSlugs": ["dahongpao"]
+  },
+  {
+    "id": "black",
+    "name": "红茶",
+    "englishName": "Black Tea",
+    "fermentationLevel": "全发酵",
+    "fermentationPercent": 85,
+    "nature": "温润甘甜，红汤红叶",
+    "summary": "经充分萎凋、揉捻与发酵，茶多酚大量转化为茶黄素与茶红素，呈现花果蜜香或松烟桂圆香，温和适口。",
+    "signatureColor": "#9E3B2E",
+    "coverImage": "./images/teas/black-tea.jpg",
+    "featuredTeaSlugs": ["lapsang-souchong"]
+  }
+]

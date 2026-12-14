@@ -1,0 +1,304 @@
+[
+  {
+    "slug": "longjing",
+    "name": "西湖龙井",
+    "englishName": "West Lake Longjing",
+    "categoryId": "green",
+    "depth": "skeleton",
+    "tagline": "绿茶骨架代表 · 扁平光滑、嫩栗豆香与清鲜回甘",
+    "heroImage": "./images/teas/green-tea.jpg",
+    "galleryImages": [
+      {
+        "src": "./images/teas/green-tea.jpg",
+        "caption": "西湖龙井盖碗冲泡，芽叶舒展碧绿"
+      }
+    ],
+    "flavorTags": ["嫩栗香", "豆花香", "鲜爽", "清甜"],
+    "originTags": ["浙江杭州", "不发酵绿茶", "明前春茶"],
+    "curatorComment": "绿茶骨架占位条目，后续可按同格式 JSON 扩充为完整专题茶品志。冲泡核心在于「降温不烫叶」——80–85℃ 沿壁缓注最能留住鲜甜。",
+    "quickSpecs": {
+      "origin": "中国浙江杭州西湖产区",
+      "altitudeOrClimate": "亚热带季风气候，西湖群山云雾湿润，微酸性白砂土",
+      "dryLeaf": "扁平光滑挺直，糙米色泛嫩绿",
+      "aroma": "高雅嫩栗香、豆花香，间有清兰韵",
+      "liquorColor": "嫩绿明亮，清澈见底",
+      "taste": "鲜醇甘爽、少苦涩",
+      "cultivarOrMaterial": "群体种、龙井 43 号",
+      "storage": "密封防潮、避光低温冷藏（0–5℃）",
+      "caffeine": "中"
+    },
+    "overviewParagraphs": [
+      "西湖龙井位列中国传统名茶之首，属不发酵炒青绿茶，以「色绿、香郁、味甘、形美」四绝闻名。本条目为绿茶类基础骨架，已内置标准冲泡参数，后续可持续扩充风土与历史专题。"
+    ],
+    "brewingSchedules": [
+      {
+        "methodId": "gongfu",
+        "methodName": "功夫泡",
+        "shortTip": "85℃ 沿杯壁低斟，无需洗茶，防高温闷熟嫩芽",
+        "waterTempC": 85,
+        "ratioGramsPer100Ml": 3.5,
+        "defaultVesselId": "gaiwan-110",
+        "vessels": [
+          {
+            "id": "gaiwan-110",
+            "name": "白瓷盖碗",
+            "volumeMl": 110,
+            "materialNote": "散热快，出汤后敞盖防焖黄"
+          }
+        ],
+        "rinseSeconds": 0,
+        "rinseNote": "明前嫩绿茶内含物浸出极快，无需洗茶，直接品饮第一泡最鲜爽。",
+        "infusionsSeconds": [15, 15, 20, 25, 35],
+        "notes": [
+          "切忌 100℃ 沸水直冲嫩芽；出汤后敞开盖碗散热。"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "fuding-white",
+    "name": "福鼎白茶",
+    "englishName": "Fuding White Tea",
+    "categoryId": "white",
+    "depth": "skeleton",
+    "tagline": "白茶骨架代表 · 不炒不揉自然萎凋，一年茶、三年药、七年宝",
+    "heroImage": "./images/teas/white-tea.jpg",
+    "galleryImages": [
+      {
+        "src": "./images/teas/white-tea.jpg",
+        "caption": "满披白毫的银针白茶冲泡状态"
+      }
+    ],
+    "flavorTags": ["毫香", "清甜", "花蜜韵", "老茶枣香"],
+    "originTags": ["福建福鼎", "轻微发酵白茶", "自然萎凋"],
+    "curatorComment": "白茶骨架条目。新白茶清鲜如露，老白茶（寿眉）则非常适合像老黑茶一样闷泡或文火慢煮。",
+    "quickSpecs": {
+      "origin": "中国福建福鼎（太姥山产区）",
+      "altitudeOrClimate": "滨海山地气候，昼夜温差适中、海雾充沛",
+      "dryLeaf": "满披白毫（银针/牡丹）或褐绿粗叶（寿眉）",
+      "aroma": "新茶毫香清甜，陈茶现枣香、药香",
+      "liquorColor": "新茶杏黄透亮，老茶橙红",
+      "taste": "清甜柔滑、茶汤细腻",
+      "cultivarOrMaterial": "福鼎大白茶、福鼎大毫茶",
+      "storage": "干燥密封避光、无异味常温长期陈放",
+      "caffeine": "中"
+    },
+    "overviewParagraphs": [
+      "福鼎白茶以「不炒不揉、自然萎凋」为工艺核心，按采摘嫩度分为白毫银针、白牡丹、贡眉与寿眉。本条目为白茶类基础骨架，后续可扩展完整风土与年份转化专题。"
+    ],
+    "brewingSchedules": [
+      {
+        "methodId": "gongfu",
+        "methodName": "功夫泡",
+        "shortTip": "90–95℃ 沿壁缓注，老寿眉可用沸水",
+        "waterTempC": 92,
+        "ratioGramsPer100Ml": 4.5,
+        "defaultVesselId": "gaiwan-120",
+        "vessels": [
+          {
+            "id": "gaiwan-120",
+            "name": "白瓷盖碗",
+            "volumeMl": 120,
+            "materialNote": "忠实呈现白茶毫香与清甜度"
+          }
+        ],
+        "rinseSeconds": 5,
+        "rinseNote": "新白茶可不洗茶；紧压老白茶饼建议沸水轻润 5 秒唤醒。",
+        "infusionsSeconds": [10, 12, 15, 20, 25, 35],
+        "notes": [
+          "嫩芽为主的银针水温控制在 90℃ 左右，老寿眉可用 100℃ 沸水。"
+        ]
+      },
+      {
+        "methodId": "decoction",
+        "methodName": "煮茶法",
+        "shortTip": "适合 3 年以上老寿眉，甜稠枣香显著",
+        "waterTempC": 100,
+        "ratioGramsPer100Ml": 0.8,
+        "defaultVesselId": "glass-kettle-800",
+        "vessels": [
+          {
+            "id": "glass-kettle-800",
+            "name": "玻璃煮茶壶",
+            "volumeMl": 800,
+            "materialNote": "老白茶煮后汤色橙红如琥珀"
+          }
+        ],
+        "rinseSeconds": 0,
+        "rinseNote": "老白茶可直接冷水或温水下壶，也可在功夫泡尾水后转煮。",
+        "infusionsSeconds": [240],
+        "notes": [
+          "煮沸后小火慢煮 3–4 分钟即可，避免过久出涩。"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "junshan-yinzhen",
+    "name": "君山银针",
+    "englishName": "Junshan Yinzhen",
+    "categoryId": "yellow",
+    "depth": "skeleton",
+    "tagline": "黄茶骨架代表 · 独特「闷黄」工艺造就黄汤黄叶与清和甜韵",
+    "heroImage": "./images/teas/yellow-tea.jpg",
+    "galleryImages": [
+      {
+        "src": "./images/teas/yellow-tea.jpg",
+        "caption": "芽头肥壮挺直、满披金毫的君山银针"
+      }
+    ],
+    "flavorTags": ["清甜", "嫩香", "醇和", "无涩感"],
+    "originTags": ["湖南岳阳君山岛", "轻发酵黄茶", "闷黄工艺"],
+    "curatorComment": "黄茶骨架条目。介于绿茶与白茶之间的温润过渡，比绿茶更柔和不伤胃。",
+    "quickSpecs": {
+      "origin": "中国湖南岳阳洞庭湖君山岛",
+      "altitudeOrClimate": "洞庭湖水汽环绕，湿润多雾、沙质肥沃土壤",
+      "dryLeaf": "芽头茁壮紧实，金黄银毫相间（金镶玉）",
+      "aroma": "清纯嫩甜香",
+      "liquorColor": "杏黄清澈明亮",
+      "taste": "甘醇鲜爽、温和柔顺",
+      "cultivarOrMaterial": "君山群体种肥壮单芽",
+      "storage": "防潮避光密封低温存放",
+      "caffeine": "中"
+    },
+    "overviewParagraphs": [
+      "君山银针是黄茶类的经典代表，关键在于杀青揉捻后的「初包闷黄」与「复包闷黄」工序，让苦涩物质温和转化，成就「黄汤黄叶」与「三起三落」的赏茶意趣。"
+    ],
+    "brewingSchedules": [
+      {
+        "methodId": "gongfu",
+        "methodName": "功夫泡",
+        "shortTip": "85–90℃ 轻柔注水，品味甘甜嫩韵",
+        "waterTempC": 88,
+        "ratioGramsPer100Ml": 3.5,
+        "defaultVesselId": "gaiwan-110",
+        "vessels": [
+          {
+            "id": "gaiwan-110",
+            "name": "白瓷盖碗",
+            "volumeMl": 110,
+            "materialNote": "控温利落，出汤透亮"
+          }
+        ],
+        "rinseSeconds": 0,
+        "rinseNote": "单芽名茶无需洗茶，头泡即显甘甜。",
+        "infusionsSeconds": [20, 20, 25, 35, 45],
+        "notes": [
+          "水温不宜沸腾直冲，85–90℃ 最显甜润。"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dahongpao",
+    "name": "武夷大红袍",
+    "englishName": "Wuyi Da Hong Pao",
+    "categoryId": "oolong",
+    "depth": "skeleton",
+    "tagline": "青茶骨架代表 · 岩骨花香与炭焙醇厚并存的武夷岩茶典范",
+    "heroImage": "./images/teas/oolong-tea.jpg",
+    "galleryImages": [
+      {
+        "src": "./images/teas/oolong-tea.jpg",
+        "caption": "乌褐油润的乌龙干茶与橙黄明亮汤色"
+      }
+    ],
+    "flavorTags": ["岩韵", "焙火香", "兰桂花香", "矿物质感", "回甘持久"],
+    "originTags": ["福建武夷山", "半发酵乌龙茶", "丹霞岩土"],
+    "curatorComment": "青茶/乌龙茶骨架条目（灵感承接 Teasenz 大红袍参考页）。岩茶讲究沸水高冲、快进快出，体会「岩骨花香」。",
+    "quickSpecs": {
+      "origin": "中国福建武夷山风景区（正岩及周边产区）",
+      "altitudeOrClimate": "丹霞地貌坑涧微气候，海拔约 350 米，风化砾岩酸性土壤",
+      "dryLeaf": "条索紧结壮实，色泽乌褐带宝光",
+      "aroma": "熟果香、炭焙香与高雅桂花/兰花香交织",
+      "liquorColor": "橙黄至橙红清澈明亮",
+      "taste": "醇厚饱满，带独特「岩韵」矿物质感，九泡仍有余香",
+      "cultivarOrMaterial": "奇丹、北斗或传统拼配岩茶",
+      "storage": "常温避光、防潮密封，忌冰箱异味",
+      "caffeine": "中高"
+    },
+    "overviewParagraphs": [
+      "武夷大红袍素有「茶中状元」之誉，属半发酵乌龙茶中的闽北岩茶代表。武夷山坑涧风化岩土与传统炭焙工艺共同孕育出标志性的「岩韵」。本条目为青茶类基础骨架，后续可进一步扩充岩茶工艺与山场专题。"
+    ],
+    "brewingSchedules": [
+      {
+        "methodId": "gongfu",
+        "methodName": "功夫泡",
+        "shortTip": "100℃ 沸水高冲激香，前 4 泡快出汤",
+        "waterTempC": 100,
+        "ratioGramsPer100Ml": 6.5,
+        "defaultVesselId": "gaiwan-110",
+        "vessels": [
+          {
+            "id": "gaiwan-110",
+            "name": "白瓷盖碗",
+            "volumeMl": 110,
+            "materialNote": "最能忠实呈现岩茶的高香与岩韵层次"
+          }
+        ],
+        "rinseSeconds": 5,
+        "rinseNote": "沸水高冲 5 秒快出润茶，唤醒焙火香与花香。",
+        "infusionsSeconds": [5, 8, 10, 15, 20, 30, 45],
+        "notes": [
+          "岩茶极重高水温，全程保持 100℃ 沸水，坐杯不可过久。"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lapsang-souchong",
+    "name": "正山小种",
+    "englishName": "Lapsang Souchong",
+    "categoryId": "black",
+    "depth": "skeleton",
+    "tagline": "红茶骨架代表 · 世界红茶鼻祖，温润桂圆汤韵与花果蜜香",
+    "heroImage": "./images/teas/black-tea.jpg",
+    "galleryImages": [
+      {
+        "src": "./images/teas/black-tea.jpg",
+        "caption": "乌润条索与红亮汤色的正山小种"
+      }
+    ],
+    "flavorTags": ["桂圆香", "花果蜜甜", "松烟香（传统）", "温润顺口"],
+    "originTags": ["福建武夷山桐木关", "全发酵红茶", "世界红茶发源地"],
+    "curatorComment": "红茶骨架条目。全发酵茶性温和，90–95℃ 冲泡甜润不酸涩。",
+    "quickSpecs": {
+      "origin": "中国福建武夷山桐木关自然保护区",
+      "altitudeOrClimate": "高海拔原始森林生态，年均气温低、雾气重",
+      "dryLeaf": "条索细紧乌润",
+      "aroma": "传统工艺带松烟桂圆香，无烟工艺呈清雅花果蜜香",
+      "liquorColor": "橙红明亮，杯沿金圈明显",
+      "taste": "甘甜醇厚、桂圆汤感突出，几乎无苦涩",
+      "cultivarOrMaterial": "桐木关菜茶群体种",
+      "storage": "常温避光、防潮密封罐保存",
+      "caffeine": "中"
+    },
+    "overviewParagraphs": [
+      "正山小种创制于明末清初的武夷山桐木关，被公认为世界红茶鼻祖。全发酵工艺赋予其红汤红叶与温润甜醇的茶性，适合四季与日常饮用。本条目为红茶类基础骨架，后续可扩充完整红茶工艺与历史专题。"
+    ],
+    "brewingSchedules": [
+      {
+        "methodId": "gongfu",
+        "methodName": "功夫泡",
+        "shortTip": "90–95℃ 沿壁缓注，突出花果蜜甜与桂圆汤韵",
+        "waterTempC": 92,
+        "ratioGramsPer100Ml": 4.5,
+        "defaultVesselId": "gaiwan-110",
+        "vessels": [
+          {
+            "id": "gaiwan-110",
+            "name": "白瓷盖碗",
+            "volumeMl": 110,
+            "materialNote": "散热均匀，避免闷出红茶酸涩"
+          }
+        ],
+        "rinseSeconds": 5,
+        "rinseNote": "92℃ 热水快速润茶 5 秒即可出汤。",
+        "infusionsSeconds": [8, 10, 12, 15, 22, 30],
+        "notes": [
+          "嫩度较高的无烟小种建议 90–92℃ 沿壁轻注，避免沸水直冲烫熟。"
+        ]
+      }
+    ]
+  }
+]
