@@ -151,7 +151,7 @@ export function TeaDetailPage() {
                       : 'border-[#E6E5E0] bg-[#FAFAF8] text-[#575751]',
                   ].join(' ')}
                 >
-                  {isMonograph ? '深度茶品志' : '茶类骨架'}
+                  {isMonograph ? '深度茶品志' : `${category?.name ?? '茶品'}代表`}
                 </span>
                 {category && (
                   <span className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
@@ -159,6 +159,13 @@ export function TeaDetailPage() {
                   </span>
                 )}
               </div>
+
+              {category?.suitableFor && (
+                <p className="text-xs leading-[1.8] text-[#4A5D4E] bg-[#FAFAF8] border-l-2 border-[#4A5D4E]/45 pl-3 py-2">
+                  <span className="font-medium text-[#1A1A18]">适饮提示：</span>
+                  {category.suitableFor}
+                </p>
+              )}
 
               <div className="space-y-3">
                 <h1 className="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-[0.12em] text-[#1A1A18]">

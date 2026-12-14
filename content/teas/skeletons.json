@@ -5,7 +5,7 @@
     "englishName": "West Lake Longjing",
     "categoryId": "green",
     "depth": "skeleton",
-    "tagline": "绿茶骨架代表 · 扁平光滑、嫩栗豆香与清鲜回甘",
+    "tagline": "扁平光滑、嫩栗豆香与清鲜回甘的绿茶典范",
     "heroImage": "./images/teas/green-tea.jpg",
     "galleryImages": [
       {
@@ -15,7 +15,7 @@
     ],
     "flavorTags": ["嫩栗香", "豆花香", "鲜爽", "清甜"],
     "originTags": ["浙江杭州", "不发酵绿茶", "明前春茶"],
-    "curatorComment": "绿茶骨架占位条目，后续可按同格式 JSON 扩充为完整专题茶品志。冲泡核心在于「降温不烫叶」——80–85℃ 沿壁缓注最能留住鲜甜。",
+    "curatorComment": "冲泡龙井的核心在于「降温不烫叶」——80–85℃ 热水沿杯壁缓注，最能留住嫩芽的豆花香与鲜甜回甘，适合工作学习时清神解乏。",
     "quickSpecs": {
       "origin": "中国浙江杭州西湖产区",
       "altitudeOrClimate": "亚热带季风气候，西湖群山云雾湿润，微酸性白砂土",
@@ -28,7 +28,7 @@
       "caffeine": "中"
     },
     "overviewParagraphs": [
-      "西湖龙井位列中国传统名茶之首，属不发酵炒青绿茶，以「色绿、香郁、味甘、形美」四绝闻名。本条目为绿茶类基础骨架，已内置标准冲泡参数，后续可持续扩充风土与历史专题。"
+      "西湖龙井位列中国传统名茶之首，属不发酵炒青绿茶，以「色绿、香郁、味甘、形美」四绝闻名，鲜爽清凉、提神醒脑，深受春茶爱好者青睐。"
     ],
     "brewingSchedules": [
       {
@@ -61,7 +61,7 @@
     "englishName": "Fuding White Tea",
     "categoryId": "white",
     "depth": "skeleton",
-    "tagline": "白茶骨架代表 · 不炒不揉自然萎凋，一年茶、三年药、七年宝",
+    "tagline": "不炒不揉自然萎凋，一年茶、三年药、七年宝",
     "heroImage": "./images/teas/white-tea.jpg",
     "galleryImages": [
       {
@@ -71,7 +71,7 @@
     ],
     "flavorTags": ["毫香", "清甜", "花蜜韵", "老茶枣香"],
     "originTags": ["福建福鼎", "轻微发酵白茶", "自然萎凋"],
-    "curatorComment": "白茶骨架条目。新白茶清鲜如露，老白茶（寿眉）则非常适合像老黑茶一样闷泡或文火慢煮。",
+    "curatorComment": "新白茶清鲜如露，适合日常轻饮润喉；存放三年以上的老白茶（如老寿眉）茶性渐温，非常适合像老黑茶一样闷泡或文火慢煮。",
     "quickSpecs": {
       "origin": "中国福建福鼎（太姥山产区）",
       "altitudeOrClimate": "滨海山地气候，昼夜温差适中、海雾充沛",
@@ -84,7 +84,7 @@
       "caffeine": "中"
     },
     "overviewParagraphs": [
-      "福鼎白茶以「不炒不揉、自然萎凋」为工艺核心，按采摘嫩度分为白毫银针、白牡丹、贡眉与寿眉。本条目为白茶类基础骨架，后续可扩展完整风土与年份转化专题。"
+      "福鼎白茶以「不炒不揉、自然萎凋」为工艺核心，按采摘嫩度分为白毫银针、白牡丹、贡眉与寿眉，兼具新茶的清甜毫香与老茶的温醇枣韵。"
     ],
     "brewingSchedules": [
       {
@@ -139,7 +139,7 @@
     "englishName": "Junshan Yinzhen",
     "categoryId": "yellow",
     "depth": "skeleton",
-    "tagline": "黄茶骨架代表 · 独特「闷黄」工艺造就黄汤黄叶与清和甜韵",
+    "tagline": "独特「闷黄」工艺造就黄汤黄叶与清和甜韵",
     "heroImage": "./images/teas/yellow-tea.jpg",
     "galleryImages": [
       {
@@ -149,7 +149,7 @@
     ],
     "flavorTags": ["清甜", "嫩香", "醇和", "无涩感"],
     "originTags": ["湖南岳阳君山岛", "轻发酵黄茶", "闷黄工艺"],
-    "curatorComment": "黄茶骨架条目。介于绿茶与白茶之间的温润过渡，比绿茶更柔和不伤胃。",
+    "curatorComment": "介于绿茶与白茶之间的温润过渡，保留了春芽的清甜，同时因「闷黄」转化而比绿茶更柔和不伤胃。",
     "quickSpecs": {
       "origin": "中国湖南岳阳洞庭湖君山岛",
       "altitudeOrClimate": "洞庭湖水汽环绕，湿润多雾、沙质肥沃土壤",
@@ -195,7 +195,7 @@
     "englishName": "Wuyi Da Hong Pao",
     "categoryId": "oolong",
     "depth": "skeleton",
-    "tagline": "青茶骨架代表 · 岩骨花香与炭焙醇厚并存的武夷岩茶典范",
+    "tagline": "岩骨花香与炭焙醇厚并存的武夷岩茶典范",
     "heroImage": "./images/teas/oolong-tea.jpg",
     "galleryImages": [
       {
@@ -205,7 +205,7 @@
     ],
     "flavorTags": ["岩韵", "焙火香", "兰桂花香", "矿物质感", "回甘持久"],
     "originTags": ["福建武夷山", "半发酵乌龙茶", "丹霞岩土"],
-    "curatorComment": "青茶/乌龙茶骨架条目（灵感承接 Teasenz 大红袍参考页）。岩茶讲究沸水高冲、快进快出，体会「岩骨花香」。",
+    "curatorComment": "岩茶讲究 100℃ 沸水高冲、快进快出，细品花果焙火香与独特的「岩骨花香」，九泡之后仍有余韵。",
     "quickSpecs": {
       "origin": "中国福建武夷山风景区（正岩及周边产区）",
       "altitudeOrClimate": "丹霞地貌坑涧微气候，海拔约 350 米，风化砾岩酸性土壤",
@@ -218,7 +218,7 @@
       "caffeine": "中高"
     },
     "overviewParagraphs": [
-      "武夷大红袍素有「茶中状元」之誉，属半发酵乌龙茶中的闽北岩茶代表。武夷山坑涧风化岩土与传统炭焙工艺共同孕育出标志性的「岩韵」。本条目为青茶类基础骨架，后续可进一步扩充岩茶工艺与山场专题。"
+      "武夷大红袍素有「茶中状元」之誉，属半发酵乌龙茶中的闽北岩茶代表。武夷山坑涧风化岩土与传统炭焙工艺共同孕育出标志性的「岩韵」，茶性平和，尤为适合午后消食细品。"
     ],
     "brewingSchedules": [
       {
@@ -251,30 +251,30 @@
     "englishName": "Lapsang Souchong",
     "categoryId": "black",
     "depth": "skeleton",
-    "tagline": "红茶骨架代表 · 世界红茶鼻祖，温润桂圆汤韵与花果蜜香",
+    "tagline": "世界红茶鼻祖，温润桂圆汤韵与花果蜜香",
     "heroImage": "./images/teas/black-tea.jpg",
     "galleryImages": [
       {
         "src": "./images/teas/black-tea.jpg",
-        "caption": "乌润条索与红亮汤色的正山小种"
+        "caption": "乌润条索与红亮汤色的中国红茶正山小种"
       }
     ],
     "flavorTags": ["桂圆香", "花果蜜甜", "松烟香（传统）", "温润顺口"],
     "originTags": ["福建武夷山桐木关", "全发酵红茶", "世界红茶发源地"],
-    "curatorComment": "红茶骨架条目。全发酵茶性温和，90–95℃ 冲泡甜润不酸涩。",
+    "curatorComment": "全发酵茶性温和不刺激，90–95℃ 冲泡甜润不酸涩，对肠胃友好，怕喝茶睡不着的人群也容易接受。",
     "quickSpecs": {
       "origin": "中国福建武夷山桐木关自然保护区",
       "altitudeOrClimate": "高海拔原始森林生态，年均气温低、雾气重",
-      "dryLeaf": "条索细紧乌润",
+      "dryLeaf": "条索细紧乌润，间带细嫩金毫",
       "aroma": "传统工艺带松烟桂圆香，无烟工艺呈清雅花果蜜香",
       "liquorColor": "橙红明亮，杯沿金圈明显",
       "taste": "甘甜醇厚、桂圆汤感突出，几乎无苦涩",
       "cultivarOrMaterial": "桐木关菜茶群体种",
       "storage": "常温避光、防潮密封罐保存",
-      "caffeine": "中"
+      "caffeine": "中低"
     },
     "overviewParagraphs": [
-      "正山小种创制于明末清初的武夷山桐木关，被公认为世界红茶鼻祖。全发酵工艺赋予其红汤红叶与温润甜醇的茶性，适合四季与日常饮用。本条目为红茶类基础骨架，后续可扩充完整红茶工艺与历史专题。"
+      "正山小种创制于明末清初的武夷山桐木关，被公认为世界红茶鼻祖。全发酵工艺赋予其红汤红叶与温润甜醇的茶性，温和养胃，适合四季与日常饮用。"
     ],
     "brewingSchedules": [
       {
