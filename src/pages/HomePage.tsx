@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Flame, Droplets, Timer } from 'lucide-react'
 import {
   brandSignature,
+  getCategoryById,
   getMonographTeas,
   getSkeletonTeas,
   getTeaBySlug,
@@ -192,7 +193,7 @@ export function HomePage() {
       </section>
 
       {/* Six Traditional Tea Categories — Fermentation Spectrum Index */}
-      <section className="bg-white border-y border-[#E6E5E0]">
+      <section id="categories" className="bg-white border-y border-[#E6E5E0]">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E6E5E0]">
             <div className="space-y-2">
@@ -281,6 +282,10 @@ export function HomePage() {
                         茶性：{cat.nature}
                       </span>
                     </div>
+                    <p className="text-xs leading-[1.75] text-[#4A5D4E] bg-[#FAFAF8] border-l-2 border-[#4A5D4E]/45 pl-3 py-1.5">
+                      <span className="font-medium text-[#1A1A18]">适饮提示：</span>
+                      {cat.suitableFor}
+                    </p>
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[10px] tracking-[0.1em] text-[#8A8A82]">
                         <span>发酵度参考</span>
@@ -313,9 +318,9 @@ export function HomePage() {
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-[0.08em] border border-[#E6E5E0] hover:border-[#4A5D4E] hover:text-[#4A5D4E] transition-colors bg-[#FAFAF8]"
                         >
                           <span>{tea.name}</span>
-                          <span className="text-[10px] text-[#8A8A82]">
-                            {tea.depth === 'monograph' ? '专题' : '骨架'}
-                          </span>
+                          {tea.depth === 'monograph' && (
+                            <span className="text-[10px] text-[#4A5D4E]">专题</span>
+                          )}
                           <ArrowUpRight className="w-3 h-3 text-[#8A8A82]" />
                         </Link>
                       ))}
@@ -328,15 +333,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Category Skeletons Quick Gallery */}
+      {/* Representative Teas Quick Gallery */}
       <section className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E6E5E0]">
           <div className="space-y-2">
             <p className="text-[11px] tracking-[0.24em] uppercase text-[#8A8A82]">
-              Category Skeletons · 基础茶类档案
+              Representative Teas · 茶类代表名茶
             </p>
             <h2 className="font-serif-editorial text-xl sm:text-2xl font-normal tracking-[0.12em]">
-              其余五大茶类骨架
+              其余五大茶类代表
             </h2>
           </div>
           <p className="text-xs text-[#575751]">
@@ -345,34 +350,37 @@ export function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 pt-8">
-          {skeletons.map((tea) => (
-            <Link
-              key={tea.slug}
-              to={`/tea/${tea.slug}`}
-              className="group bg-white border border-[#E6E5E0] hover:border-[#4A5D4E] transition-colors flex flex-col"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-[#F4F3EE]">
-                <img
-                  src={tea.heroImage}
-                  alt={tea.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
-                <div>
-                  <p className="text-[10px] tracking-[0.14em] text-[#8A8A82] mb-1">
-                    茶类骨架
-                  </p>
-                  <h3 className="font-serif-editorial text-base tracking-[0.08em] text-[#1A1A18] group-hover:text-[#4A5D4E] transition-colors">
-                    {tea.name}
-                  </h3>
+          {skeletons.map((tea) => {
+            const cat = getCategoryById(tea.categoryId)
+            return (
+              <Link
+                key={tea.slug}
+                to={`/tea/${tea.slug}`}
+                className="group bg-white border border-[#E6E5E0] hover:border-[#4A5D4E] transition-colors flex flex-col"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#F4F3EE]">
+                  <img
+                    src={tea.heroImage}
+                    alt={tea.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
                 </div>
-                <p className="text-[11px] text-[#575751] line-clamp-2 leading-relaxed">
-                  {tea.flavorTags.slice(0, 3).join(' · ')}
-                </p>
-              </div>
-            </Link>
-          ))}
+                <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
+                  <div>
+                    <p className="text-[10px] tracking-[0.14em] text-[#4A5D4E] mb-1">
+                      {cat?.name ?? '中国名茶'}
+                    </p>
+                    <h3 className="font-serif-editorial text-base tracking-[0.08em] text-[#1A1A18] group-hover:text-[#4A5D4E] transition-colors">
+                      {tea.name}
+                    </h3>
+                  </div>
+                  <p className="text-[11px] text-[#575751] line-clamp-2 leading-relaxed">
+                    {tea.flavorTags.slice(0, 3).join(' · ')}
+                  </p>
+                </div>
+              </Link>
+            )
+          })}
         </div>
       </section>
 
