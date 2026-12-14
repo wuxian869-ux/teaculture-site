@@ -346,7 +346,7 @@ export function HomePage() {
               Representative Teas · 茶类代表名茶
             </p>
             <h2 className="font-serif-editorial text-xl sm:text-2xl font-normal tracking-[0.12em]">
-              其余五大茶类代表
+              其他茶类
             </h2>
           </div>
           <p className="text-xs text-[#575751]">
