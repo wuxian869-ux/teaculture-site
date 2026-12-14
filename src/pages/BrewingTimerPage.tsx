@@ -479,11 +479,11 @@ export function BrewingTimerPage() {
 
       {/* Interactive Infusion Schedule Step Bar */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <p className="text-[11px] tracking-[0.18em] uppercase text-[#8A8A82]">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[11px] tracking-[0.14em] uppercase text-[#8A8A82]">
             Infusion Schedule · 出汤节奏（点击可切换任意泡次）
           </p>
-          <span className="text-[11px] tabular-nums text-[#8A8A82]">
+          <span className="text-[11px] tabular-nums text-[#8A8A82] shrink-0 whitespace-nowrap">
             {session.currentStepIndex + 1} / {session.steps.length}
           </span>
         </div>

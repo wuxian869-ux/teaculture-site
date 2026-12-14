@@ -29,13 +29,13 @@ export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#1A1A18]">
       <header className="sticky top-0 z-30 bg-[#FAFAF8]/92 backdrop-blur-md border-b border-[#E6E5E0]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <Link
             to="/"
             className="flex items-baseline gap-3 group shrink-0"
             aria-label={`${brandSignature.name} 首页`}
           >
-            <span className="font-serif-editorial text-lg sm:text-xl tracking-[0.18em] text-[#1A1A18] group-hover:text-[#4A5D4E] transition-colors">
+            <span className="font-serif-editorial text-base sm:text-xl tracking-[0.14em] sm:tracking-[0.18em] text-[#1A1A18] group-hover:text-[#4A5D4E] transition-colors">
               {brandSignature.name}
             </span>
             <span className="hidden md:inline-block h-3 w-[1px] bg-[#D8D7D0]" />
@@ -46,9 +46,9 @@ export function Layout({ children }: LayoutProps) {
 
           <nav
             aria-label="主导航"
-            className="flex items-center gap-4 sm:gap-7 overflow-x-auto no-scrollbar"
+            className="flex items-center gap-3 sm:gap-7 shrink-0"
           >
-            <NavLink to="/" end className={navLinkClass}>
+            <NavLink to="/" end className={({ isActive }) => `hidden sm:inline-block ${navLinkClass({ isActive })}`}>
               馆藏导览
             </NavLink>
             <NavLink to="/tea/liubao" className={navLinkClass}>
@@ -61,7 +61,7 @@ export function Layout({ children }: LayoutProps) {
               to="/brew"
               className={({ isActive }) =>
                 [
-                  'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] tracking-[0.1em] border transition-colors whitespace-nowrap',
+                  'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-[13px] tracking-[0.08em] sm:tracking-[0.1em] border transition-colors whitespace-nowrap shrink-0',
                   isActive
                     ? 'border-[#4A5D4E] bg-[#4A5D4E] text-white'
                     : 'border-[#D8D7D0] text-[#1A1A18] hover:border-[#4A5D4E] hover:text-[#4A5D4E]',
