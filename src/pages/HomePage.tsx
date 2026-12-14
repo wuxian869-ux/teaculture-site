@@ -40,65 +40,48 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Exhibition Hero */}
+      {/* Compact Editorial Masthead */}
       <section className="bg-white border-b border-[#E6E5E0]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-3">
-                <p className="text-[11px] tracking-[0.26em] uppercase text-[#4A5D4E]">
-                  {brandSignature.englishName} · 线上茶文化展陈
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-[1.5px] bg-[#4A5D4E]" />
+                <p className="text-[11px] tracking-[0.22em] uppercase text-[#4A5D4E]">
+                  {brandSignature.englishName} · 纯科普茶文化志
                 </p>
-                <div className="w-10 h-[1.5px] bg-[#4A5D4E]" />
               </div>
-
-              <h1 className="font-serif-editorial text-4xl sm:text-5xl font-normal tracking-[0.14em] leading-[1.2] text-[#1A1A18]">
-                {brandSignature.name}
-              </h1>
-
-              <p className="font-serif-editorial text-lg sm:text-xl text-[#4A5D4E] tracking-[0.12em]">
-                {brandSignature.slogan}
-              </p>
-
-              <p className="text-sm sm:text-[15px] leading-[1.9] text-[#575751] max-w-md">
-                从一片鲜叶的氧化谱系出发，记录中国六大茶类的风土、工艺与古道流转。本期深度呈现岭南
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h1 className="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-[0.14em] text-[#1A1A18]">
+                  {brandSignature.name}
+                </h1>
+                <p className="font-serif-editorial text-base sm:text-lg text-[#4A5D4E] tracking-[0.1em]">
+                  {brandSignature.slogan}
+                </p>
+              </div>
+              <p className="text-sm leading-[1.8] text-[#575751]">
+                梳理中国六大茶类的风土、工艺与古道流转。本期深度呈现岭南
                 <span className="text-[#1A1A18]">梧州六堡茶</span>与西南
                 <span className="text-[#1A1A18]">云南普洱茶</span>
                 专题茶品志，并附交互式冲泡计时器。
               </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-3">
-                <Link
-                  to="/brew"
-                  className="inline-flex items-center gap-2.5 bg-[#1A1A18] text-white px-6 py-3 text-xs sm:text-[13px] tracking-[0.14em] hover:bg-[#4A5D4E] transition-colors"
-                >
-                  <Timer className="w-4 h-4 stroke-[1.6]" />
-                  <span>进入冲泡计时器</span>
-                </Link>
-                <a
-                  href="#monographs"
-                  className="inline-flex items-center gap-2 border border-[#D8D7D0] px-5 py-3 text-xs sm:text-[13px] tracking-[0.14em] text-[#1A1A18] hover:border-[#1A1A18] transition-colors"
-                >
-                  <span>阅览茶品志</span>
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[1.6]" />
-                </a>
-              </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <figure className="space-y-3">
-                <div className="aspect-[4/3] overflow-hidden bg-[#F4F3EE]">
-                  <img
-                    src="./images/teas/hero-tea.jpg"
-                    alt="中式茶席与热汤冲泡瞬间"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between text-[11px] tracking-[0.1em] text-[#8A8A82]">
-                  <span>FIG. 01 — 茶席器皿与静候出汤</span>
-                  <span>纯科普志 · 无商业导流</span>
-                </figcaption>
-              </figure>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/brew"
+                className="inline-flex items-center gap-2 bg-[#1A1A18] text-white px-5 py-2.5 text-xs sm:text-[13px] tracking-[0.12em] hover:bg-[#4A5D4E] transition-colors"
+              >
+                <Timer className="w-4 h-4 stroke-[1.6]" />
+                <span>进入冲泡计时器</span>
+              </Link>
+              <a
+                href="#categories"
+                className="inline-flex items-center gap-1.5 border border-[#D8D7D0] px-4 py-2.5 text-xs sm:text-[13px] tracking-[0.12em] text-[#1A1A18] hover:border-[#1A1A18] transition-colors"
+              >
+                <span>六大茶类</span>
+                <ArrowRight className="w-3.5 h-3.5 stroke-[1.6]" />
+              </a>
             </div>
           </div>
         </div>
@@ -107,10 +90,10 @@ export function HomePage() {
       {/* Featured Monographs Spotlight */}
       <section
         id="monographs"
-        className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24"
+        className="max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-12 sm:pb-20"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E6E5E0]">
-          <div className="space-y-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E6E5E0]">
+          <div className="space-y-1.5">
             <p className="text-[11px] tracking-[0.24em] uppercase text-[#4A5D4E]">
               Featured Monographs · 本期深度专题
             </p>
@@ -123,7 +106,7 @@ export function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 pt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 pt-8">
           {monographs.map((tea, idx) => (
             <article
               key={tea.slug}
