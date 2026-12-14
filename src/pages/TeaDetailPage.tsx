@@ -66,6 +66,13 @@ export function TeaDetailPage() {
 
   const otherMonographs = getMonographTeas().filter((t) => t.slug !== tea.slug)
 
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId)
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <article>
       {/* Top Hero Band — Gallery White */}
@@ -85,11 +92,111 @@ export function TeaDetailPage() {
             <span className="text-[#1A1A18]">{tea.name}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left: Leaf-to-Liquor Photography Gallery */}
-            <div className="lg:col-span-6 space-y-4">
+          <div className="space-y-10">
+            {/* Top: Title, Tags, SuitableFor, Curator Comment, Jump to Timer (ABOVE images) */}
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className={[
+                    'text-[11px] tracking-[0.16em] px-2.5 py-1 border',
+                    isMonograph
+                      ? 'border-[#4A5D4E]/30 bg-[#EEF2EE] text-[#4A5D4E]'
+                      : 'border-[#E6E5E0] bg-[#FAFAF8] text-[#575751]',
+                  ].join(' ')}
+                >
+                  {isMonograph ? '深度茶品志' : `${category?.name ?? '茶品'}代表`}
+                </span>
+                {category && (
+                  <span className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
+                    {category.name} · {category.fermentationLevel}
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                <h1 className="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-[0.12em] text-[#1A1A18]">
+                  {tea.name}
+                </h1>
+                <p className="text-xs tracking-[0.2em] uppercase text-[#8A8A82]">
+                  {tea.englishName}
+                </p>
+                <div className="w-10 h-[1.5px] bg-[#4A5D4E] pt-0.5" />
+              </div>
+
+              <p className="text-sm sm:text-[15px] leading-[1.85] text-[#575751] max-w-3xl">
+                {tea.tagline}
+              </p>
+
+              {/* Origin & Flavor Tags */}
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap gap-2">
+                  {tea.originTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] tracking-[0.06em] px-2.5 py-1 border border-[#E6E5E0] text-[#575751]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {tea.flavorTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] tracking-[0.06em] px-2.5 py-1 bg-[#EEF2EE]/70 text-[#4A5D4E]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                {/* Curator Comment Pull-Quote */}
+                <blockquote className="lg:col-span-7 border-l-[2px] border-[#4A5D4E] pl-4 py-2 space-y-1.5 bg-[#FAFAF8] pr-4">
+                  <p className="text-[10px] tracking-[0.2em] uppercase text-[#4A5D4E]">
+                    Curator&apos;s Note · 编者审评短评
+                  </p>
+                  <p className="font-serif-editorial text-sm sm:text-[15px] leading-[1.9] text-[#1A1A18]">
+                    “{tea.curatorComment}”
+                  </p>
+                </blockquote>
+
+                {category?.suitableFor && (
+                  <div className="lg:col-span-5 border border-[#E6E5E0] bg-[#FAFAF8] px-4 py-3 space-y-1.5 flex flex-col justify-center">
+                    <p className="text-[10px] tracking-[0.2em] uppercase text-[#4A5D4E]">
+                      适饮人群与场景
+                    </p>
+                    <p className="text-xs leading-[1.8] text-[#575751]">
+                      {category.suitableFor}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* 1-Tap Jump to Brewing Timer */}
+              <div className="pt-1 flex flex-wrap items-center gap-4">
+                <Link
+                  to={`/brew/${tea.slug}`}
+                  className="inline-flex items-center gap-2.5 bg-[#1A1A18] text-white px-6 py-3 text-xs sm:text-[13px] tracking-[0.14em] hover:bg-[#4A5D4E] transition-colors"
+                >
+                  <Timer className="w-4 h-4 stroke-[1.6]" />
+                  <span>冲泡此茶 · 启动计时器</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('brewing-summary')}
+                  className="text-xs tracking-[0.12em] text-[#575751] hover:text-[#1A1A18] underline underline-offset-4 cursor-pointer"
+                >
+                  查看冲泡参数速览
+                </button>
+              </div>
+            </div>
+
+            {/* Below: Leaf-to-Liquor Photography Gallery */}
+            <div className="space-y-4">
               <figure className="space-y-3">
-                <div className="aspect-[4/3] overflow-hidden bg-[#F4F3EE]">
+                <div className="aspect-[16/10] sm:aspect-[16/9] max-h-[480px] w-full overflow-hidden bg-[#F4F3EE]">
                   <img
                     src={currentImage.src}
                     alt={currentImage.caption}
@@ -110,7 +217,7 @@ export function TeaDetailPage() {
                 <div
                   role="tablist"
                   aria-label="切换茶叶实拍图片"
-                  className="grid grid-cols-3 gap-3 pt-1"
+                  className="grid grid-cols-3 gap-3 max-w-xl"
                 >
                   {gallery.map((img, idx) => {
                     const selected = idx === activeImageIdx
@@ -139,131 +246,62 @@ export function TeaDetailPage() {
                 </div>
               )}
             </div>
-
-            {/* Right: Title, Depth Indicator, Tags, Curator Comment, Jump to Timer */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span
-                  className={[
-                    'text-[11px] tracking-[0.16em] px-2.5 py-1 border',
-                    isMonograph
-                      ? 'border-[#4A5D4E]/30 bg-[#EEF2EE] text-[#4A5D4E]'
-                      : 'border-[#E6E5E0] bg-[#FAFAF8] text-[#575751]',
-                  ].join(' ')}
-                >
-                  {isMonograph ? '深度茶品志' : `${category?.name ?? '茶品'}代表`}
-                </span>
-                {category && (
-                  <span className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
-                    {category.name} · {category.fermentationLevel}
-                  </span>
-                )}
-              </div>
-
-              {category?.suitableFor && (
-                <p className="text-xs leading-[1.8] text-[#4A5D4E] bg-[#FAFAF8] border-l-2 border-[#4A5D4E]/45 pl-3 py-2">
-                  <span className="font-medium text-[#1A1A18]">适饮提示：</span>
-                  {category.suitableFor}
-                </p>
-              )}
-
-              <div className="space-y-3">
-                <h1 className="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-[0.12em] text-[#1A1A18]">
-                  {tea.name}
-                </h1>
-                <p className="text-xs tracking-[0.2em] uppercase text-[#8A8A82]">
-                  {tea.englishName}
-                </p>
-                <div className="w-10 h-[1.5px] bg-[#4A5D4E] pt-0.5" />
-              </div>
-
-              <p className="text-sm sm:text-[15px] leading-[1.85] text-[#575751]">
-                {tea.tagline}
-              </p>
-
-              {/* Origin & Flavor Tags */}
-              <div className="space-y-2.5 pt-1">
-                <div className="flex flex-wrap gap-2">
-                  {tea.originTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] tracking-[0.06em] px-2.5 py-1 border border-[#E6E5E0] text-[#575751]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {tea.flavorTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] tracking-[0.06em] px-2.5 py-1 bg-[#EEF2EE]/70 text-[#4A5D4E]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Curator Comment Pull-Quote */}
-              <blockquote className="border-l-[2px] border-[#4A5D4E] pl-4 py-1 space-y-1.5 bg-[#FAFAF8] pr-4">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-[#4A5D4E]">
-                  Curator&apos;s Note · 编者审评短评
-                </p>
-                <p className="font-serif-editorial text-sm sm:text-[15px] leading-[1.9] text-[#1A1A18]">
-                  “{tea.curatorComment}”
-                </p>
-              </blockquote>
-
-              {/* 1-Tap Jump to Brewing Timer */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  to={`/brew/${tea.slug}`}
-                  className="inline-flex items-center gap-2.5 bg-[#1A1A18] text-white px-6 py-3.5 text-xs sm:text-[13px] tracking-[0.14em] hover:bg-[#4A5D4E] transition-colors"
-                >
-                  <Timer className="w-4 h-4 stroke-[1.6]" />
-                  <span>冲泡此茶 · 启动计时器</span>
-                </Link>
-                <a
-                  href="#brewing-summary"
-                  className="text-xs tracking-[0.12em] text-[#575751] hover:text-[#1A1A18] underline underline-offset-4"
-                >
-                  查看冲泡参数速览
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* Chapter Jump Navigation for Monographs */}
           {isMonograph && (
-            <div className="mt-12 pt-5 border-t border-[#E6E5E0] flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.12em] text-[#575751]">
+            <div className="mt-10 pt-5 border-t border-[#E6E5E0] flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.12em] text-[#575751]">
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8A8A82]">
                 目录章节
               </span>
-              <a href="#quick-specs" className="hover:text-[#4A5D4E]">
+              <button
+                type="button"
+                onClick={() => scrollToSection('quick-specs')}
+                className="hover:text-[#4A5D4E] cursor-pointer"
+              >
                 审评参数
-              </a>
-              <a href="#overview" className="hover:text-[#4A5D4E]">
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('overview')}
+                className="hover:text-[#4A5D4E] cursor-pointer"
+              >
                 概览与风土
-              </a>
+              </button>
               {tea.subtypeComparison && (
-                <a href="#subtypes" className="hover:text-[#4A5D4E]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('subtypes')}
+                  className="hover:text-[#4A5D4E] cursor-pointer"
+                >
                   生熟对比
-                </a>
+                </button>
               )}
               {tea.craftSteps && (
-                <a href="#craft" className="hover:text-[#4A5D4E]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('craft')}
+                  className="hover:text-[#4A5D4E] cursor-pointer"
+                >
                   工艺脉络
-                </a>
+                </button>
               )}
               {tea.originHistory && (
-                <a href="#origin-history" className="hover:text-[#4A5D4E]">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('origin-history')}
+                  className="hover:text-[#4A5D4E] cursor-pointer"
+                >
                   起源与历史
-                </a>
+                </button>
               )}
-              <a href="#brewing-summary" className="hover:text-[#4A5D4E]">
+              <button
+                type="button"
+                onClick={() => scrollToSection('brewing-summary')}
+                className="hover:text-[#4A5D4E] cursor-pointer"
+              >
                 冲泡指南
-              </a>
+              </button>
             </div>
           )}
         </div>
@@ -272,7 +310,7 @@ export function TeaDetailPage() {
       {/* Borderless Minimalist Quick Specs Table (Teasenz-inspired) */}
       <section
         id="quick-specs"
-        className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20"
+        className="scroll-mt-20 max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-4 space-y-2">

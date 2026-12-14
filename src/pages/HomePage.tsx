@@ -76,13 +76,18 @@ export function HomePage() {
                 <Timer className="w-4 h-4 stroke-[1.6]" />
                 <span>进入冲泡计时器</span>
               </Link>
-              <a
-                href="#categories"
-                className="inline-flex items-center gap-1.5 border border-[#D8D7D0] px-4 py-2.5 text-xs sm:text-[13px] tracking-[0.12em] text-[#1A1A18] hover:border-[#1A1A18] transition-colors"
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById('categories')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="inline-flex items-center gap-1.5 border border-[#D8D7D0] px-4 py-2.5 text-xs sm:text-[13px] tracking-[0.12em] text-[#1A1A18] hover:border-[#1A1A18] transition-colors cursor-pointer"
               >
                 <span>六大茶类</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[1.6]" />
-              </a>
+              </button>
             </div>
           </div>
         </div>
