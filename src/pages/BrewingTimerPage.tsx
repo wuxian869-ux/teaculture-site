@@ -58,12 +58,10 @@ export function BrewingTimerPage() {
   const [soundEnabled, setSoundEnabled] = useState(true)
   const prevStatusRef = useRef<BrewingSessionState['status']>(session.status)
 
-  // Re-initialize session when route tea or method query param changes
   useEffect(() => {
     setSession(createBrewingSession(tea, requestedMethod ?? undefined))
   }, [tea, requestedMethod])
 
-  // Real 1-second countdown interval driven by brewingEngine.tickSession
   useEffect(() => {
     if (session.status !== 'running') return
     const timerId = window.setInterval(() => {
@@ -72,7 +70,6 @@ export function BrewingTimerPage() {
     return () => window.clearInterval(timerId)
   }, [session.status])
 
-  // Chime on infusion_complete or session_complete transition
   useEffect(() => {
     const prev = prevStatusRef.current
     if (
@@ -94,7 +91,6 @@ export function BrewingTimerPage() {
   )
   const currentStep = session.steps[session.currentStepIndex] ?? session.steps[0]
 
-  // SVG circular progress geometry
   const radius = 108
   const circumference = 2 * Math.PI * radius
   const totalSec = Math.max(1, currentStep?.durationSeconds ?? 1)
@@ -144,7 +140,6 @@ export function BrewingTimerPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-5 sm:px-8 py-8 sm:py-14 space-y-8 sm:space-y-10">
-      {/* Header & Tea Switcher */}
       <header className="space-y-5 pb-6 border-b border-[#E6E5E0]">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -165,7 +160,6 @@ export function BrewingTimerPage() {
           </Link>
         </div>
 
-        {/* Tea Switcher Strip */}
         <div className="space-y-2">
           <label
             htmlFor="tea-switcher"
@@ -194,7 +188,6 @@ export function BrewingTimerPage() {
               )
             })}
           </div>
-          {/* Accessible select mirror for quick mobile jumping */}
           <select
             id="tea-switcher"
             aria-label="选择茶叶"
@@ -211,9 +204,7 @@ export function BrewingTimerPage() {
         </div>
       </header>
 
-      {/* Brewing Method & Vessel Selection */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Brewing Method Selector */}
         <div className="space-y-2.5">
           <p className="text-[11px] tracking-[0.16em] uppercase text-[#8A8A82]">
             冲泡方式
@@ -248,7 +239,6 @@ export function BrewingTimerPage() {
           </p>
         </div>
 
-        {/* Vessel Selector */}
         <div className="space-y-2.5">
           <p className="text-[11px] tracking-[0.16em] uppercase text-[#8A8A82]">
             茶器容量（自动换算投茶量）
@@ -287,7 +277,6 @@ export function BrewingTimerPage() {
         </div>
       </section>
 
-      {/* Borderless Key Metrics Strip */}
       <section
         aria-label="当前冲泡参数"
         className="grid grid-cols-3 divide-x divide-[#E6E5E0] border-y border-[#E6E5E0] bg-white py-4"
@@ -323,9 +312,7 @@ export function BrewingTimerPage() {
         </div>
       </section>
 
-      {/* Main Serene Circular Timer Card */}
       <section className="bg-white border border-[#E6E5E0] px-5 py-8 sm:p-10 flex flex-col items-center space-y-7">
-        {/* Status & Sound Toggle Bar */}
         <div className="w-full flex items-center justify-between text-xs">
           <span
             data-testid="timer-status"
@@ -359,7 +346,6 @@ export function BrewingTimerPage() {
           </button>
         </div>
 
-        {/* Circular Progress Ring + Tabular-Nums Clock */}
         <div className="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center">
           <svg
             className="w-full h-full -rotate-90"
@@ -404,7 +390,6 @@ export function BrewingTimerPage() {
           </div>
         </div>
 
-        {/* Clear Completion Feedback Banner */}
         {session.status === 'infusion_complete' && (
           <div
             role="status"
@@ -433,7 +418,6 @@ export function BrewingTimerPage() {
           </div>
         )}
 
-        {/* Thumb-Friendly Controls */}
         <div className="w-full max-w-md space-y-3">
           <button
             type="button"
@@ -477,7 +461,6 @@ export function BrewingTimerPage() {
         </div>
       </section>
 
-      {/* Interactive Infusion Schedule Step Bar */}
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[11px] tracking-[0.14em] uppercase text-[#8A8A82]">
@@ -524,7 +507,6 @@ export function BrewingTimerPage() {
         </div>
       </section>
 
-      {/* Rinse Guidance & Brewing Notes */}
       <section className="bg-[#F4F3EE] border border-[#E6E5E0] p-6 space-y-4">
         <div className="space-y-1.5">
           <h2 className="text-xs tracking-[0.16em] uppercase text-[#4A5D4E]">

@@ -22,18 +22,15 @@ describe('TeaCulture Variant 2 — App User Journeys', () => {
   it('Home renders all 6 Tea Categories and links to Liubao & Pu-erh monographs', () => {
     const { container } = renderRoute('/')
 
-    // All 6 traditional Chinese tea categories appear
     for (const cat of teaCategories) {
       expect(screen.getAllByText(cat.name).length).toBeGreaterThan(0)
     }
 
-    // Links to Liubao and Pu-erh detail pages exist
     const liubaoLinks = container.querySelectorAll('a[href="/tea/liubao"]')
     const puerhLinks = container.querySelectorAll('a[href="/tea/puerh"]')
     expect(liubaoLinks.length).toBeGreaterThan(0)
     expect(puerhLinks.length).toBeGreaterThan(0)
 
-    // Links to skeleton teas also exist
     expect(container.querySelector('a[href="/tea/longjing"]')).not.toBeNull()
     expect(container.querySelector('a[href="/tea/fuding-white"]')).not.toBeNull()
   })
@@ -69,21 +66,17 @@ describe('TeaCulture Variant 2 — App User Journeys', () => {
     vi.useFakeTimers()
     renderRoute('/brew/liubao')
 
-    // Default Liubao Gongfu: 120ml Gaiwan at 5.5g/100ml => 6.5g
     expect(screen.getByTestId('leaf-grams')).toHaveTextContent('6.5g')
     expect(screen.getByTestId('timer-clock')).toHaveTextContent('00:08')
     expect(screen.getByTestId('timer-status')).toHaveTextContent('准备就绪')
 
-    // Switch vessel to 150ml Zisha teapot => 8.5g
     fireEvent.click(screen.getByRole('button', { name: /紫砂壶/ }))
     expect(screen.getByTestId('leaf-grams')).toHaveTextContent('8.5g')
 
-    // Switch method to Thermal Steeping (闷泡法) => default 500ml flask at 1.2g/100ml => 6g
     fireEvent.click(screen.getByRole('button', { name: '闷泡法' }))
     expect(screen.getByTestId('leaf-grams')).toHaveTextContent('6g')
     expect(screen.getByTestId('timer-clock')).toHaveTextContent('00:10')
 
-    // Switch back to Gongfu (功夫泡) and run countdown through completion
     fireEvent.click(screen.getByRole('button', { name: '功夫泡' }))
     expect(screen.getByTestId('timer-clock')).toHaveTextContent('00:08')
 
@@ -95,7 +88,6 @@ describe('TeaCulture Variant 2 — App User Journeys', () => {
     })
     expect(screen.getByTestId('timer-clock')).toHaveTextContent('00:05')
 
-    // Complete remaining 5 seconds
     act(() => {
       vi.advanceTimersByTime(5000)
     })

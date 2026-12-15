@@ -72,18 +72,15 @@ describe('Brewing Engine domain logic', () => {
     expect(s.remainingSeconds).toBe(0)
     expect(s.status).toBe('infusion_complete')
 
-    // Pressing start from infusion_complete advances to next infusion and runs
     s = startSession(s)
     expect(s.currentStepIndex).toBe(1)
     expect(s.status).toBe('running')
 
-    // Jumping to the last step and finishing reaches session_complete
     s = selectStep(s, s.steps.length - 1)
     s = startSession(s)
     s = tickSession(s, s.remainingSeconds)
     expect(s.status).toBe('session_complete')
 
-    // Reset current vs reset entire session
     s = resetCurrentStep(s)
     expect(s.status).toBe('idle')
     expect(s.currentStepIndex).toBe(s.steps.length - 1)

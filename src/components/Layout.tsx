@@ -14,7 +14,6 @@ export function Layout({ children }: LayoutProps) {
     try {
       window.scrollTo({ top: 0, behavior: 'auto' })
     } catch {
-      // jsdom does not implement window.scrollTo
     }
   }, [pathname])
 

@@ -28,7 +28,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Clean horizontal scroll strip without intrusive bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

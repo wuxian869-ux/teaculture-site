@@ -41,7 +41,6 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Compact Editorial Masthead */}
       <section className="bg-white border-b border-[#E6E5E0]">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -93,7 +92,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Monographs Spotlight */}
       <section
         id="monographs"
         className="max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-12 sm:pb-20"
@@ -197,7 +195,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Six Traditional Tea Categories — Fermentation Spectrum Index */}
       <section id="categories" className="bg-white border-y border-[#E6E5E0]">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E6E5E0]">
@@ -210,7 +207,6 @@ export function HomePage() {
               </h2>
             </div>
 
-            {/* Fermentation Filter Bar */}
             <div
               role="group"
               aria-label="按发酵程度筛选茶类"
@@ -248,7 +244,6 @@ export function HomePage() {
                   key={cat.id}
                   className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start"
                 >
-                  {/* Thumbnail + Category Title */}
                   <div className="md:col-span-4 flex items-start gap-4">
                     <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 overflow-hidden bg-[#F4F3EE]">
                       <img
@@ -277,7 +272,6 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  {/* Summary + Fermentation Spectrum Bar */}
                   <div className="md:col-span-5 space-y-3">
                     <p className="text-sm leading-[1.85] text-[#575751]">
                       {cat.summary}
@@ -310,7 +304,6 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  {/* Linked Entries */}
                   <div className="md:col-span-3 flex flex-col items-start md:items-end gap-2">
                     <span className="text-[10px] tracking-[0.18em] uppercase text-[#8A8A82]">
                       收录条目
@@ -338,7 +331,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Representative Teas Quick Gallery */}
       <section className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E6E5E0]">
           <div className="space-y-2">
@@ -389,7 +381,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Brewing Guide Studio Invitation */}
       <section className="max-w-5xl mx-auto px-5 sm:px-8 pb-4">
         <div className="bg-[#F4F3EE] border border-[#E6E5E0] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-3">

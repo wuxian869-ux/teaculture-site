@@ -1,7 +1,3 @@
-/**
- * Synthesizes a quiet, ceramic-bell chime using the Web Audio API.
- * Gracefully no-ops in headless / test environments where AudioContext is unavailable.
- */
 export function playBrewingChime(): void {
   try {
     const AudioCtx =
@@ -13,7 +9,6 @@ export function playBrewingChime(): void {
     const ctx = new AudioCtx()
     const now = ctx.currentTime
 
-    // Fundamental + soft fifth harmonic for a serene Kyoto tea-house bell tone
     const frequencies = [528, 792]
     frequencies.forEach((freq, idx) => {
       const osc = ctx.createOscillator()
@@ -36,10 +31,8 @@ export function playBrewingChime(): void {
 
     window.setTimeout(() => {
       ctx.close().catch(() => {
-        /* ignore close errors */
       })
     }, 1600)
   } catch {
-    // Safe fallback when Web Audio is blocked or unsupported
   }
 }

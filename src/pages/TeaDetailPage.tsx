@@ -75,10 +75,8 @@ export function TeaDetailPage() {
 
   return (
     <article>
-      {/* Top Hero Band — Gallery White */}
       <section className="bg-white border-b border-[#E6E5E0]">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20">
-          {/* Breadcrumb */}
           <nav
             aria-label="面包屑导航"
             className="flex items-center gap-2 text-[11px] tracking-[0.12em] text-[#8A8A82] mb-8"
@@ -93,7 +91,6 @@ export function TeaDetailPage() {
           </nav>
 
           <div className="space-y-10">
-            {/* Top: Title, Tags, SuitableFor, Curator Comment, Jump to Timer (ABOVE images) */}
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-3">
                 <span
@@ -127,7 +124,6 @@ export function TeaDetailPage() {
                 {tea.tagline}
               </p>
 
-              {/* Origin & Flavor Tags */}
               <div className="space-y-2.5">
                 <div className="flex flex-wrap gap-2">
                   {tea.originTags.map((tag) => (
@@ -152,7 +148,6 @@ export function TeaDetailPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                {/* Curator Comment Pull-Quote */}
                 <blockquote className="lg:col-span-7 border-l-[2px] border-[#4A5D4E] pl-4 py-2 space-y-1.5 bg-[#FAFAF8] pr-4">
                   <p className="text-[10px] tracking-[0.2em] uppercase text-[#4A5D4E]">
                     Curator&apos;s Note · 编者审评短评
@@ -174,7 +169,6 @@ export function TeaDetailPage() {
                 )}
               </div>
 
-              {/* 1-Tap Jump to Brewing Timer */}
               <div className="pt-1 flex flex-wrap items-center gap-4">
                 <Link
                   to={`/brew/${tea.slug}`}
@@ -193,7 +187,6 @@ export function TeaDetailPage() {
               </div>
             </div>
 
-            {/* Below: Leaf-to-Liquor Photography Gallery */}
             <div className="space-y-4">
               <figure className="space-y-3">
                 <div className="aspect-[16/10] sm:aspect-[16/9] max-h-[480px] w-full overflow-hidden bg-[#F4F3EE]">
@@ -248,7 +241,6 @@ export function TeaDetailPage() {
             </div>
           </div>
 
-          {/* Chapter Jump Navigation for Monographs */}
           {isMonograph && (
             <div className="mt-10 pt-5 border-t border-[#E6E5E0] flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.12em] text-[#575751]">
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8A8A82]">
@@ -307,7 +299,6 @@ export function TeaDetailPage() {
         </div>
       </section>
 
-      {/* Borderless Minimalist Quick Specs Table (Teasenz-inspired) */}
       <section
         id="quick-specs"
         className="scroll-mt-20 max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20"
@@ -345,13 +336,11 @@ export function TeaDetailPage() {
         </div>
       </section>
 
-      {/* Editorial Body — Overview & Terroir */}
       <section
         id="overview"
         className="bg-white border-t border-[#E6E5E0] py-14 sm:py-20"
       >
         <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-14">
-          {/* Overview */}
           <div className="space-y-5">
             <div className="space-y-2">
               <p className="text-[11px] tracking-[0.22em] uppercase text-[#4A5D4E]">
@@ -373,7 +362,6 @@ export function TeaDetailPage() {
             </div>
           </div>
 
-          {/* Terroir */}
           {tea.terroir && (
             <div className="pt-10 border-t border-[#E6E5E0] space-y-5">
               <div className="space-y-2">
@@ -404,7 +392,6 @@ export function TeaDetailPage() {
             </div>
           )}
 
-          {/* Subtype Comparison (e.g. Raw vs Ripe Pu-erh) */}
           {tea.subtypeComparison && tea.subtypeComparison.length > 0 && (
             <div
               id="subtypes"
@@ -457,7 +444,6 @@ export function TeaDetailPage() {
             </div>
           )}
 
-          {/* Craft Steps */}
           {tea.craftSteps && tea.craftSteps.length > 0 && (
             <div
               id="craft"
@@ -495,7 +481,6 @@ export function TeaDetailPage() {
             </div>
           )}
 
-          {/* Embedded Origin History */}
           {tea.originHistory && (
             <div
               id="origin-history"
@@ -524,7 +509,6 @@ export function TeaDetailPage() {
                 ))}
               </div>
 
-              {/* Chronological Milestones */}
               <div className="pt-4">
                 <ol className="border-l border-[#D8D7D0] pl-6 space-y-6">
                   {tea.originHistory.milestones.map((m) => (
@@ -548,7 +532,6 @@ export function TeaDetailPage() {
         </div>
       </section>
 
-      {/* Brewing Guide Summary + 1-Tap Jump to Timer */}
       <section
         id="brewing-summary"
         className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20"
@@ -648,7 +631,6 @@ export function TeaDetailPage() {
           })}
         </div>
 
-        {/* Cross-link to other monograph */}
         {otherMonographs.length > 0 && (
           <div className="mt-14 pt-8 border-t border-[#E6E5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <span className="text-xs tracking-[0.14em] text-[#8A8A82]">
