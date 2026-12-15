@@ -24,7 +24,7 @@ describe('Shared tea data & brand boundary invariants', () => {
     expect(combined).not.toMatch(/¥|￥|微信|加V|购买|下单|购物车|手机号/)
   })
 
-  it('covers all six traditional Chinese Tea Categories', () => {
+  it('covers all six traditional Chinese Tea Categories with valid references and suitableFor notes', () => {
     const ids = teaCategories.map((c) => c.id)
     expect(ids).toEqual(
       expect.arrayContaining(['green', 'white', 'yellow', 'oolong', 'black', 'dark']),
@@ -32,6 +32,11 @@ describe('Shared tea data & brand boundary invariants', () => {
     expect(teaCategories).toHaveLength(6)
     for (const cat of teaCategories) {
       expect(fs.existsSync(resolvePublicImage(cat.coverImage))).toBe(true)
+      expect(cat.suitableFor.trim().length).toBeGreaterThan(10)
+      expect(cat.featuredTeaSlugs.length).toBeGreaterThanOrEqual(1)
+      for (const slug of cat.featuredTeaSlugs) {
+        expect(getTeaBySlug(slug)).toBeDefined()
+      }
     }
   })
 
@@ -56,11 +61,18 @@ describe('Shared tea data & brand boundary invariants', () => {
 
     const puerh = getTeaBySlug('puerh')!
     expect(puerh.subtypeComparison).toHaveLength(2)
+    expect(puerh.suitableFor).toBeDefined()
+    expect(puerh.suitableFor).toContain('生普')
+    expect(puerh.suitableFor).toContain('熟普')
   })
 
-  it('ensures every tea entry references existing local photography assets and valid schedules', () => {
+  it('ensures every tea entry has unique slug, existing local images, and valid schedules', () => {
     expect(allTeas.length).toBe(7)
+    const slugs = new Set<string>()
     for (const tea of allTeas) {
+      expect(slugs.has(tea.slug)).toBe(false)
+      slugs.add(tea.slug)
+
       expect(fs.existsSync(resolvePublicImage(tea.heroImage))).toBe(true)
       for (const img of tea.galleryImages) {
         expect(fs.existsSync(resolvePublicImage(img.src))).toBe(true)
@@ -69,8 +81,19 @@ describe('Shared tea data & brand boundary invariants', () => {
       for (const schedule of tea.brewingSchedules) {
         expect(schedule.waterTempC).toBeGreaterThanOrEqual(75)
         expect(schedule.waterTempC).toBeLessThanOrEqual(100)
+        expect(schedule.ratioGramsPer100Ml).toBeGreaterThan(0)
+        expect(schedule.rinseSeconds).toBeGreaterThanOrEqual(0)
         expect(schedule.vessels.length).toBeGreaterThanOrEqual(1)
+        expect(schedule.vessels.some((v) => v.id === schedule.defaultVesselId)).toBe(
+          true,
+        )
+        for (const v of schedule.vessels) {
+          expect(v.volumeMl).toBeGreaterThan(0)
+        }
         expect(schedule.infusionsSeconds.length).toBeGreaterThanOrEqual(1)
+        for (const sec of schedule.infusionsSeconds) {
+          expect(sec).toBeGreaterThan(0)
+        }
       }
     }
   })

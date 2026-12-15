@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Flame, Droplets, Timer } from 'lucide-react'
 import {
@@ -15,16 +15,19 @@ type FermentationFilter = 'all' | 'light' | 'semi' | 'deep'
 const FERMENTATION_FILTERS: Array<{
   id: FermentationFilter
   label: string
-  rangeNote: string
 }> = [
-  { id: 'all', label: '全部六大茶类', rangeNote: '0% – 90%' },
-  { id: 'light', label: '不发酵 · 轻发酵', rangeNote: '绿 / 白 / 黄' },
-  { id: 'semi', label: '半发酵', rangeNote: '青茶（乌龙）' },
-  { id: 'deep', label: '全发酵 · 后发酵', rangeNote: '红茶 / 黑茶' },
+  { id: 'all', label: '全部六大茶类' },
+  { id: 'light', label: '不发酵 · 轻发酵' },
+  { id: 'semi', label: '半发酵' },
+  { id: 'deep', label: '全发酵 · 后发酵' },
 ]
 
 export function HomePage() {
   const [filter, setFilter] = useState<FermentationFilter>('all')
+
+  useEffect(() => {
+    document.title = `${brandSignature.name} · 中国茶文化科普与冲泡指南`
+  }, [])
 
   const monographs = useMemo(() => getMonographTeas(), [])
   const skeletons = useMemo(() => getSkeletonTeas(), [])
@@ -106,7 +109,7 @@ export function HomePage() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#575751] max-w-sm leading-relaxed">
-            聚焦黑茶脉络中的两座高峰，完整收录产区风土、核心工艺、古道历史与三类冲泡曲线。
+            本期收录梧州六堡茶与云南普洱茶两篇专题，涵盖产区风土、核心工艺、起源历史与三类冲泡曲线。
           </p>
         </div>
 
@@ -131,9 +134,9 @@ export function HomePage() {
                 <div className="p-6 sm:p-8 space-y-4">
                   <div className="flex items-center justify-between gap-2 text-[11px] tracking-[0.16em]">
                     <span className="text-[#4A5D4E] bg-[#EEF2EE] px-2.5 py-0.5">
-                      深度茶品志 · NO.0{idx + 1}
+                      深度茶品志 · NO.{String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="uppercase text-[#8A8A82]">
+                    <span className="uppercase text-[#6B6B63]">
                       {tea.englishName}
                     </span>
                   </div>
@@ -195,7 +198,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="categories" className="bg-white border-y border-[#E6E5E0]">
+      <section id="categories" className="scroll-mt-20 bg-white border-y border-[#E6E5E0]">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E6E5E0]">
             <div className="space-y-2">
@@ -218,6 +221,7 @@ export function HomePage() {
                   <button
                     key={item.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setFilter(item.id)}
                     className={[
                       'px-3 py-1.5 text-xs tracking-[0.08em] border transition-colors cursor-pointer',
@@ -249,6 +253,8 @@ export function HomePage() {
                       <img
                         src={cat.coverImage}
                         alt={cat.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -263,7 +269,7 @@ export function HomePage() {
                           {cat.name}
                         </h3>
                       </div>
-                      <p className="text-[11px] tracking-[0.16em] uppercase text-[#8A8A82]">
+                      <p className="text-[11px] tracking-[0.16em] uppercase text-[#6B6B63]">
                         {cat.englishName}
                       </p>
                       <p className="text-xs text-[#4A5D4E] pt-0.5">
@@ -277,7 +283,7 @@ export function HomePage() {
                       {cat.summary}
                     </p>
                     <div className="flex items-center gap-3 pt-1">
-                      <span className="text-[11px] text-[#8A8A82] shrink-0">
+                      <span className="text-[11px] text-[#6B6B63] shrink-0">
                         茶性：{cat.nature}
                       </span>
                     </div>
@@ -286,7 +292,7 @@ export function HomePage() {
                       {cat.suitableFor}
                     </p>
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[10px] tracking-[0.1em] text-[#8A8A82]">
+                      <div className="flex items-center justify-between text-[10px] tracking-[0.1em] text-[#6B6B63]">
                         <span>发酵度参考</span>
                         <span className="tabular-nums">
                           {cat.fermentationPercent}%
@@ -305,7 +311,7 @@ export function HomePage() {
                   </div>
 
                   <div className="md:col-span-3 flex flex-col items-start md:items-end gap-2">
-                    <span className="text-[10px] tracking-[0.18em] uppercase text-[#8A8A82]">
+                    <span className="text-[10px] tracking-[0.18em] uppercase text-[#6B6B63]">
                       收录条目
                     </span>
                     <div className="flex flex-wrap md:flex-col md:items-end gap-2">
@@ -319,7 +325,7 @@ export function HomePage() {
                           {tea.depth === 'monograph' && (
                             <span className="text-[10px] text-[#4A5D4E]">专题</span>
                           )}
-                          <ArrowUpRight className="w-3 h-3 text-[#8A8A82]" />
+                          <ArrowUpRight className="w-3 h-3 text-[#6B6B63]" />
                         </Link>
                       ))}
                     </div>
@@ -334,7 +340,7 @@ export function HomePage() {
       <section className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E6E5E0]">
           <div className="space-y-2">
-            <p className="text-[11px] tracking-[0.24em] uppercase text-[#8A8A82]">
+            <p className="text-[11px] tracking-[0.24em] uppercase text-[#6B6B63]">
               Representative Teas · 茶类代表名茶
             </p>
             <h2 className="font-serif-editorial text-xl sm:text-2xl font-normal tracking-[0.12em]">
@@ -359,6 +365,8 @@ export function HomePage() {
                   <img
                     src={tea.heroImage}
                     alt={tea.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>

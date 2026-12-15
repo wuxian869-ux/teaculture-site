@@ -7,6 +7,7 @@ import {
   getVesselOption,
 } from '../domain/brewingEngine'
 import {
+  brandSignature,
   getCategoryById,
   getTeaBySlug,
   getMonographTeas,
@@ -36,10 +37,16 @@ export function TeaDetailPage() {
     setActiveImageIdx(0)
   }, [slug])
 
+  useEffect(() => {
+    document.title = tea
+      ? `${tea.name} · ${brandSignature.name}`
+      : `未找到茶品志 · ${brandSignature.name}`
+  }, [tea])
+
   if (!tea) {
     return (
       <div className="max-w-3xl mx-auto px-5 sm:px-8 py-24 text-center space-y-6">
-        <p className="text-xs tracking-[0.2em] uppercase text-[#8A8A82]">
+        <p className="text-xs tracking-[0.2em] uppercase text-[#6B6B63]">
           Entry Not Found
         </p>
         <h1 className="font-serif-editorial text-2xl tracking-[0.1em]">
@@ -57,6 +64,7 @@ export function TeaDetailPage() {
   }
 
   const category = getCategoryById(tea.categoryId)
+  const suitableForNote = tea.suitableFor ?? category?.suitableFor
   const gallery =
     tea.galleryImages.length > 0
       ? tea.galleryImages
@@ -79,7 +87,7 @@ export function TeaDetailPage() {
         <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-8 pb-14 sm:pt-12 sm:pb-20">
           <nav
             aria-label="面包屑导航"
-            className="flex items-center gap-2 text-[11px] tracking-[0.12em] text-[#8A8A82] mb-8"
+            className="flex items-center gap-2 text-[11px] tracking-[0.12em] text-[#6B6B63] mb-8"
           >
             <Link to="/" className="hover:text-[#1A1A18] transition-colors">
               馆藏导览
@@ -104,7 +112,7 @@ export function TeaDetailPage() {
                   {isMonograph ? '深度茶品志' : `${category?.name ?? '茶品'}代表`}
                 </span>
                 {category && (
-                  <span className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
+                  <span className="text-[11px] tracking-[0.12em] text-[#6B6B63]">
                     {category.name} · {category.fermentationLevel}
                   </span>
                 )}
@@ -114,7 +122,7 @@ export function TeaDetailPage() {
                 <h1 className="font-serif-editorial text-3xl sm:text-4xl font-normal tracking-[0.12em] text-[#1A1A18]">
                   {tea.name}
                 </h1>
-                <p className="text-xs tracking-[0.2em] uppercase text-[#8A8A82]">
+                <p className="text-xs tracking-[0.2em] uppercase text-[#6B6B63]">
                   {tea.englishName}
                 </p>
                 <div className="w-10 h-[1.5px] bg-[#4A5D4E] pt-0.5" />
@@ -157,13 +165,13 @@ export function TeaDetailPage() {
                   </p>
                 </blockquote>
 
-                {category?.suitableFor && (
+                {suitableForNote && (
                   <div className="lg:col-span-5 border border-[#E6E5E0] bg-[#FAFAF8] px-4 py-3 space-y-1.5 flex flex-col justify-center">
                     <p className="text-[10px] tracking-[0.2em] uppercase text-[#4A5D4E]">
-                      适饮人群与场景
+                      适饮提示
                     </p>
                     <p className="text-xs leading-[1.8] text-[#575751]">
-                      {category.suitableFor}
+                      {suitableForNote}
                     </p>
                   </div>
                 )}
@@ -196,7 +204,7 @@ export function TeaDetailPage() {
                     className="w-full h-full object-cover transition-opacity duration-300"
                   />
                 </div>
-                <figcaption className="text-xs text-[#8A8A82] leading-relaxed flex items-center justify-between gap-4">
+                <figcaption className="text-xs text-[#6B6B63] leading-relaxed flex items-center justify-between gap-4">
                   <span>{currentImage.caption}</span>
                   {gallery.length > 1 && (
                     <span className="tabular-nums shrink-0 text-[11px]">
@@ -208,7 +216,7 @@ export function TeaDetailPage() {
 
               {gallery.length > 1 && (
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="切换茶叶实拍图片"
                   className="grid grid-cols-3 gap-3 max-w-xl"
                 >
@@ -218,8 +226,7 @@ export function TeaDetailPage() {
                       <button
                         key={`${img.src}-${idx}`}
                         type="button"
-                        role="tab"
-                        aria-selected={selected}
+                        aria-pressed={selected}
                         onClick={() => setActiveImageIdx(idx)}
                         className={[
                           'relative aspect-[4/3] overflow-hidden bg-[#F4F3EE] border transition-all cursor-pointer text-left',
@@ -231,6 +238,8 @@ export function TeaDetailPage() {
                         <img
                           src={img.src}
                           alt={img.caption}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </button>
@@ -243,7 +252,7 @@ export function TeaDetailPage() {
 
           {isMonograph && (
             <div className="mt-10 pt-5 border-t border-[#E6E5E0] flex flex-wrap items-center gap-x-7 gap-y-2 text-xs tracking-[0.12em] text-[#575751]">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#8A8A82]">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#6B6B63]">
                 目录章节
               </span>
               <button
@@ -311,8 +320,8 @@ export function TeaDetailPage() {
             <h2 className="font-serif-editorial text-2xl font-normal tracking-[0.1em]">
               风土与审评简表
             </h2>
-            <p className="text-xs leading-relaxed text-[#8A8A82] pt-1">
-              以无边框键值排列干茶、汤色、香气与仓储要点，便于对照审评。
+            <p className="text-xs leading-relaxed text-[#6B6B63] pt-1">
+              汇总产区风土、干茶外形、香气汤色与仓储要点，方便品饮时对照参考。
             </p>
           </div>
 
@@ -323,7 +332,7 @@ export function TeaDetailPage() {
                   key={key}
                   className="py-3.5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4"
                 >
-                  <dt className="sm:col-span-4 text-xs tracking-[0.1em] text-[#8A8A82]">
+                  <dt className="sm:col-span-4 text-xs tracking-[0.1em] text-[#6B6B63]">
                     {label}
                   </dt>
                   <dd className="sm:col-span-8 text-sm leading-relaxed text-[#1A1A18]">
@@ -338,7 +347,7 @@ export function TeaDetailPage() {
 
       <section
         id="overview"
-        className="bg-white border-t border-[#E6E5E0] py-14 sm:py-20"
+        className="scroll-mt-20 bg-white border-t border-[#E6E5E0] py-14 sm:py-20"
       >
         <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-14">
           <div className="space-y-5">
@@ -383,7 +392,7 @@ export function TeaDetailPage() {
                     className="flex items-start gap-3 text-sm leading-[1.85] text-[#575751]"
                   >
                     <span className="tabular-nums text-[11px] text-[#4A5D4E] pt-1 shrink-0">
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span>{item}</span>
                   </li>
@@ -395,7 +404,7 @@ export function TeaDetailPage() {
           {tea.subtypeComparison && tea.subtypeComparison.length > 0 && (
             <div
               id="subtypes"
-              className="pt-10 border-t border-[#E6E5E0] space-y-6"
+              className="scroll-mt-20 pt-10 border-t border-[#E6E5E0] space-y-6"
             >
               <div className="space-y-2">
                 <p className="text-[11px] tracking-[0.22em] uppercase text-[#4A5D4E]">
@@ -422,19 +431,19 @@ export function TeaDetailPage() {
                     </div>
                     <dl className="space-y-3 text-xs leading-relaxed border-t border-[#E6E5E0] pt-4">
                       <div>
-                        <dt className="text-[#8A8A82] mb-0.5">核心工艺</dt>
+                        <dt className="text-[#6B6B63] mb-0.5">核心工艺</dt>
                         <dd className="text-[#1A1A18]">{sub.craft}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#8A8A82] mb-0.5">汤色表现</dt>
+                        <dt className="text-[#6B6B63] mb-0.5">汤色表现</dt>
                         <dd className="text-[#1A1A18]">{sub.liquor}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#8A8A82] mb-0.5">风味特征</dt>
+                        <dt className="text-[#6B6B63] mb-0.5">风味特征</dt>
                         <dd className="text-[#1A1A18]">{sub.flavor}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#8A8A82] mb-0.5">陈化建议</dt>
+                        <dt className="text-[#6B6B63] mb-0.5">陈化建议</dt>
                         <dd className="text-[#575751]">{sub.agingNote}</dd>
                       </div>
                     </dl>
@@ -447,7 +456,7 @@ export function TeaDetailPage() {
           {tea.craftSteps && tea.craftSteps.length > 0 && (
             <div
               id="craft"
-              className="pt-10 border-t border-[#E6E5E0] space-y-6"
+              className="scroll-mt-20 pt-10 border-t border-[#E6E5E0] space-y-6"
             >
               <div className="space-y-2">
                 <p className="text-[11px] tracking-[0.22em] uppercase text-[#4A5D4E]">
@@ -466,7 +475,7 @@ export function TeaDetailPage() {
                   >
                     <div className="sm:col-span-4 flex items-baseline gap-2.5">
                       <span className="tabular-nums text-[11px] text-[#4A5D4E]">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span className="font-medium text-sm text-[#1A1A18]">
                         {cs.step.replace(/^\d+\.\s*/, '')}
@@ -484,7 +493,7 @@ export function TeaDetailPage() {
           {tea.originHistory && (
             <div
               id="origin-history"
-              className="pt-10 border-t border-[#E6E5E0] space-y-6"
+              className="scroll-mt-20 pt-10 border-t border-[#E6E5E0] space-y-6"
             >
               <div className="space-y-2">
                 <p className="text-[11px] tracking-[0.22em] uppercase text-[#4A5D4E]">
@@ -493,7 +502,7 @@ export function TeaDetailPage() {
                 <h2 className="font-serif-editorial text-2xl font-normal tracking-[0.1em]">
                   {tea.originHistory.title}
                 </h2>
-                <p className="text-xs text-[#8A8A82] tracking-[0.06em]">
+                <p className="text-xs text-[#6B6B63] tracking-[0.06em]">
                   {tea.originHistory.eraSummary}
                 </p>
               </div>
@@ -534,7 +543,7 @@ export function TeaDetailPage() {
 
       <section
         id="brewing-summary"
-        className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20"
+        className="scroll-mt-20 max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#E6E5E0]">
           <div className="space-y-2">
@@ -581,25 +590,25 @@ export function TeaDetailPage() {
 
                   <dl className="divide-y divide-[#E6E5E0] border-y border-[#E6E5E0] text-xs">
                     <div className="py-2.5 flex justify-between gap-2">
-                      <dt className="text-[#8A8A82]">建议水温</dt>
+                      <dt className="text-[#6B6B63]">建议水温</dt>
                       <dd className="tabular-nums text-[#1A1A18] font-medium">
                         {schedule.waterTempC}℃
                       </dd>
                     </div>
                     <div className="py-2.5 flex justify-between gap-2">
-                      <dt className="text-[#8A8A82]">默认茶器</dt>
+                      <dt className="text-[#6B6B63]">默认茶器</dt>
                       <dd className="text-[#1A1A18]">
                         {defaultVessel.name} ({defaultVessel.volumeMl}ml)
                       </dd>
                     </div>
                     <div className="py-2.5 flex justify-between gap-2">
-                      <dt className="text-[#8A8A82]">建议投茶</dt>
+                      <dt className="text-[#6B6B63]">建议投茶</dt>
                       <dd className="tabular-nums text-[#4A5D4E] font-medium">
                         {leafGrams}g
                       </dd>
                     </div>
                     <div className="py-2.5 flex justify-between gap-2">
-                      <dt className="text-[#8A8A82]">润茶步骤</dt>
+                      <dt className="text-[#6B6B63]">润茶步骤</dt>
                       <dd className="text-[#1A1A18]">
                         {schedule.rinseSeconds > 0
                           ? formatDuration(schedule.rinseSeconds)
@@ -607,7 +616,7 @@ export function TeaDetailPage() {
                       </dd>
                     </div>
                     <div className="py-2.5 flex justify-between gap-2">
-                      <dt className="text-[#8A8A82]">出汤节奏</dt>
+                      <dt className="text-[#6B6B63]">出汤节奏</dt>
                       <dd className="tabular-nums text-[#1A1A18] text-right">
                         {schedule.infusionsSeconds
                           .slice(0, 4)
@@ -633,7 +642,7 @@ export function TeaDetailPage() {
 
         {otherMonographs.length > 0 && (
           <div className="mt-14 pt-8 border-t border-[#E6E5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="text-xs tracking-[0.14em] text-[#8A8A82]">
+            <span className="text-xs tracking-[0.14em] text-[#6B6B63]">
               延伸阅览 · 深度茶品志
             </span>
             <div className="flex flex-wrap gap-4">

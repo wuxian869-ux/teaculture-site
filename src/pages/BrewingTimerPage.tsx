@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
+  ArrowLeft,
   ArrowUpRight,
   Check,
+  Droplets,
+  Flame,
   Pause,
   Play,
   RotateCcw,
   SkipForward,
+  Thermometer,
   Volume2,
   VolumeX,
 } from 'lucide-react'
@@ -23,66 +27,145 @@ import {
   resetSession,
   selectStep,
   startSession,
-  tickSession,
-  type BrewingSessionState,
 } from '../domain/brewingEngine'
-import { allTeas, getTeaBySlug } from '../domain/teaRepository'
+import {
+  restoreOrCreateBrewingRecord,
+  savePersistedBrewingRecord,
+  syncSessionWithClock,
+  type PersistedBrewingRecord,
+} from '../domain/brewingSessionStore'
+import { allTeas, brandSignature, getTeaBySlug } from '../domain/teaRepository'
 import type { BrewingMethodId } from '../domain/types'
-import { playBrewingChime } from '../utils/chime'
+import { playBrewingChime, unlockBrewingAudio } from '../utils/chime'
 
-const STATUS_LABELS: Record<BrewingSessionState['status'], string> = {
-  idle: '准备就绪',
-  running: '静候出汤',
-  paused: '已暂停',
-  infusion_complete: '出汤完成',
-  session_complete: '本轮完成',
+const VALID_METHODS = new Set<BrewingMethodId>(['gongfu', 'thermal', 'decoction'])
+
+function parseMethodParam(raw: string | null): BrewingMethodId | null {
+  if (!raw) return null
+  return VALID_METHODS.has(raw as BrewingMethodId) ? (raw as BrewingMethodId) : null
+}
+
+function buildRecordFromNextSession(
+  next: PersistedBrewingRecord['session'],
+  nowMs = Date.now(),
+): PersistedBrewingRecord {
+  return {
+    session: next,
+    deadlineMs:
+      next.status === 'running' ? nowMs + next.remainingSeconds * 1000 : null,
+  }
 }
 
 export function BrewingTimerPage() {
   const { slug } = useParams<{ slug?: string }>()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
 
+  const requestedMethod = parseMethodParam(searchParams.get('method'))
   const tea = useMemo(() => {
-    if (slug) {
-      return getTeaBySlug(slug) ?? allTeas[0]
+    if (!slug) {
+      return getTeaBySlug('liubao') ?? allTeas[0]
     }
-    return getTeaBySlug('liubao') ?? allTeas[0]
+    return getTeaBySlug(slug)
   }, [slug])
 
-  const requestedMethod = searchParams.get('method') as BrewingMethodId | null
-
-  const [session, setSession] = useState<BrewingSessionState>(() =>
-    createBrewingSession(tea, requestedMethod ?? undefined),
+  const [record, setRecord] = useState<PersistedBrewingRecord>(() =>
+    tea
+      ? restoreOrCreateBrewingRecord(tea, requestedMethod)
+      : {
+          session: createBrewingSession(allTeas[0]),
+          deadlineMs: null,
+        },
   )
   const [soundEnabled, setSoundEnabled] = useState(true)
-  const prevStatusRef = useRef<BrewingSessionState['status']>(session.status)
+  const prevStatusRef = useRef(record.session.status)
 
   useEffect(() => {
-    setSession(createBrewingSession(tea, requestedMethod ?? undefined))
+    document.title = tea
+      ? `${tea.name} 冲泡计时器 · ${brandSignature.name}`
+      : `未找到茶品 · ${brandSignature.name}`
+  }, [tea])
+
+  useEffect(() => {
+    if (!tea) return
+    const nextRecord = restoreOrCreateBrewingRecord(tea, requestedMethod)
+    setRecord(nextRecord)
+    prevStatusRef.current = nextRecord.session.status
   }, [tea, requestedMethod])
 
   useEffect(() => {
-    if (session.status !== 'running') return
-    const timerId = window.setInterval(() => {
-      setSession((prev) => tickSession(prev, 1))
-    }, 1000)
-    return () => window.clearInterval(timerId)
-  }, [session.status])
+    if (!tea) return
+    savePersistedBrewingRecord(record)
+  }, [record, tea])
+
+  useEffect(() => {
+    if (record.session.status !== 'running' || record.deadlineMs === null) return
+
+    const syncNow = () => {
+      setRecord((prev) => syncSessionWithClock(prev, Date.now()))
+    }
+
+    const timer = window.setInterval(syncNow, 250)
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncNow()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    window.addEventListener('focus', syncNow)
+
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', handleVisibility)
+      window.removeEventListener('focus', syncNow)
+    }
+  }, [record.session.status, record.deadlineMs])
 
   useEffect(() => {
     const prev = prevStatusRef.current
+    const current = record.session.status
     if (
       soundEnabled &&
       prev === 'running' &&
-      (session.status === 'infusion_complete' ||
-        session.status === 'session_complete')
+      (current === 'infusion_complete' || current === 'session_complete')
     ) {
       playBrewingChime()
     }
-    prevStatusRef.current = session.status
-  }, [session.status, soundEnabled])
+    prevStatusRef.current = current
+  }, [record.session.status, soundEnabled])
 
+  if (!tea) {
+    return (
+      <div className="max-w-3xl mx-auto px-5 sm:px-8 py-24 text-center space-y-6">
+        <p className="text-xs tracking-[0.2em] uppercase text-[#6B6B63]">
+          Tea Not Found
+        </p>
+        <h1 className="font-serif-editorial text-2xl tracking-[0.1em]">
+          未找到对应的冲泡茶品
+        </h1>
+        <p className="text-sm text-[#575751]">
+          请从已收录的中国茶列表中选择茶叶启动冲泡计时。
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/brew"
+            className="inline-flex items-center gap-2 bg-[#1A1A18] text-white px-5 py-2.5 text-xs tracking-[0.14em] hover:bg-[#4A5D4E] transition-colors"
+          >
+            <span>进入默认冲泡计时器</span>
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 border border-[#1A1A18] px-5 py-2.5 text-xs tracking-[0.14em] hover:bg-[#1A1A18] hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>返回馆藏导览</span>
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  const { session } = record
   const schedule = getScheduleForMethod(tea, session.methodId)
   const vessel = getVesselOption(schedule, session.vesselId)
   const leafGrams = calculateLeafGrams(
@@ -90,56 +173,87 @@ export function BrewingTimerPage() {
     vessel.volumeMl,
   )
   const currentStep = session.steps[session.currentStepIndex] ?? session.steps[0]
-
-  const radius = 108
-  const circumference = 2 * Math.PI * radius
-  const totalSec = Math.max(1, currentStep?.durationSeconds ?? 1)
-  const elapsedRatio = Math.min(
+  const totalStepSeconds = Math.max(1, currentStep?.durationSeconds ?? 1)
+  const progressRatio = Math.min(
     1,
-    Math.max(0, (totalSec - session.remainingSeconds) / totalSec),
+    Math.max(0, session.remainingSeconds / totalStepSeconds),
   )
-  const dashOffset = circumference * (1 - elapsedRatio)
+
+  const radius = 104
+  const circumference = 2 * Math.PI * radius
+  const strokeDashoffset = circumference * (1 - progressRatio)
 
   const handleTeaChange = (nextSlug: string) => {
-    navigate(`/brew/${nextSlug}`, { replace: true })
+    navigate(`/brew/${nextSlug}`)
   }
 
   const handleMethodChange = (methodId: BrewingMethodId) => {
-    setSession(createBrewingSession(tea, methodId))
+    const next = buildRecordFromNextSession(createBrewingSession(tea, methodId))
+    savePersistedBrewingRecord(next)
+    setRecord(next)
+    setSearchParams({ method: methodId }, { replace: true })
   }
 
   const handleVesselChange = (vesselId: string) => {
-    setSession((prev) => ({
-      ...prev,
-      vesselId,
-    }))
+    const next = buildRecordFromNextSession(
+      createBrewingSession(tea, session.methodId, vesselId),
+    )
+    savePersistedBrewingRecord(next)
+    setRecord(next)
   }
 
   const handlePrimaryAction = () => {
+    if (soundEnabled) {
+      unlockBrewingAudio()
+    }
     if (session.status === 'running') {
-      setSession((prev) => pauseSession(prev))
+      setRecord((prev) => {
+        const synced = syncSessionWithClock(prev, Date.now())
+        return {
+          session: pauseSession(synced.session),
+          deadlineMs: null,
+        }
+      })
     } else if (session.status === 'session_complete') {
-      setSession((prev) => startSession(resetSession(prev)))
+      setRecord((prev) =>
+        buildRecordFromNextSession(startSession(resetSession(prev.session))),
+      )
     } else {
-      setSession((prev) => startSession(prev))
+      setRecord((prev) =>
+        buildRecordFromNextSession(startSession(prev.session)),
+      )
     }
   }
 
-  const primaryButtonLabel =
-    session.status === 'running'
-      ? '暂停'
-      : session.status === 'paused'
-        ? '继续计时'
-        : session.status === 'infusion_complete'
-          ? '下一泡 · 开始计时'
-          : session.status === 'session_complete'
-            ? '重新开始本轮'
-            : '开始计时'
+  const handleSoundToggle = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev
+      if (next) {
+        unlockBrewingAudio()
+      }
+      return next
+    })
+  }
+
+  const primaryButtonLabel = (() => {
+    switch (session.status) {
+      case 'running':
+        return '暂停'
+      case 'paused':
+        return '继续计时'
+      case 'infusion_complete':
+        return '进入下一泡并计时'
+      case 'session_complete':
+        return '重新开始本轮冲泡'
+      default:
+        return '开始计时'
+    }
+  })()
 
   const isLastStep = session.currentStepIndex >= session.steps.length - 1
 
   return (
-    <div className="max-w-3xl mx-auto px-5 sm:px-8 py-8 sm:py-14 space-y-8 sm:space-y-10">
+    <div className="max-w-3xl mx-auto px-5 sm:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 space-y-10">
       <header className="space-y-5 pb-6 border-b border-[#E6E5E0]">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1.5">
@@ -161,13 +275,14 @@ export function BrewingTimerPage() {
         </div>
 
         <div className="space-y-2">
-          <label
-            htmlFor="tea-switcher"
-            className="block text-[11px] tracking-[0.16em] uppercase text-[#8A8A82]"
-          >
+          <p className="text-[11px] tracking-[0.16em] uppercase text-[#6B6B63]">
             切换茶叶
-          </label>
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          </p>
+          <div
+            role="group"
+            aria-label="切换茶叶"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+          >
             {allTeas.map((item) => {
               const active = item.slug === tea.slug
               return (
@@ -188,25 +303,12 @@ export function BrewingTimerPage() {
               )
             })}
           </div>
-          <select
-            id="tea-switcher"
-            aria-label="选择茶叶"
-            value={tea.slug}
-            onChange={(e) => handleTeaChange(e.target.value)}
-            className="sr-only"
-          >
-            {allTeas.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.name}
-              </option>
-            ))}
-          </select>
         </div>
       </header>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2.5">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#8A8A82]">
+          <p className="text-[11px] tracking-[0.16em] uppercase text-[#6B6B63]">
             冲泡方式
           </p>
           <div
@@ -240,7 +342,7 @@ export function BrewingTimerPage() {
         </div>
 
         <div className="space-y-2.5">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#8A8A82]">
+          <p className="text-[11px] tracking-[0.16em] uppercase text-[#6B6B63]">
             茶器容量（自动换算投茶量）
           </p>
           <div
@@ -257,14 +359,14 @@ export function BrewingTimerPage() {
                   aria-pressed={active}
                   onClick={() => handleVesselChange(v.id)}
                   className={[
-                    'px-3 py-2 text-xs border transition-colors cursor-pointer text-left',
+                    'px-3 py-2 text-xs tracking-[0.06em] border transition-colors cursor-pointer',
                     active
                       ? 'border-[#4A5D4E] bg-[#EEF2EE] text-[#1A1A18] font-medium'
                       : 'border-[#E6E5E0] bg-white text-[#575751] hover:border-[#1A1A18]',
                   ].join(' ')}
                 >
                   <span>{v.name}</span>
-                  <span className="tabular-nums text-[11px] text-[#8A8A82] ml-1.5">
+                  <span className="ml-1.5 text-[11px] tabular-nums text-[#6B6B63]">
                     {v.volumeMl}ml
                   </span>
                 </button>
@@ -279,77 +381,93 @@ export function BrewingTimerPage() {
 
       <section
         aria-label="当前冲泡参数"
-        className="grid grid-cols-3 divide-x divide-[#E6E5E0] border-y border-[#E6E5E0] bg-white py-4"
+        className="grid grid-cols-3 border-y border-[#E6E5E0] bg-white divide-x divide-[#E6E5E0]"
       >
-        <div className="px-3 sm:px-5 text-center space-y-1">
-          <p className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
-            建议水温
+        <div className="py-4 px-3 sm:px-5 text-center space-y-1">
+          <p className="inline-flex items-center justify-center gap-1 text-[11px] tracking-[0.1em] text-[#6B6B63]">
+            <Thermometer className="w-3.5 h-3.5 text-[#4A5D4E]" />
+            <span>水温</span>
           </p>
-          <p className="font-serif-editorial text-xl sm:text-2xl tabular-nums text-[#1A1A18]">
+          <p
+            data-testid="metric-temp"
+            className="font-serif-editorial text-xl sm:text-2xl tabular-nums text-[#1A1A18]"
+          >
             {schedule.waterTempC}℃
           </p>
         </div>
-        <div className="px-3 sm:px-5 text-center space-y-1">
-          <p className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
-            建议投茶
+
+        <div className="py-4 px-3 sm:px-5 text-center space-y-1">
+          <p className="inline-flex items-center justify-center gap-1 text-[11px] tracking-[0.1em] text-[#6B6B63]">
+            <Flame className="w-3.5 h-3.5 text-[#4A5D4E]" />
+            <span>投茶量</span>
           </p>
           <p
-            data-testid="leaf-grams"
+            data-testid="metric-grams"
             className="font-serif-editorial text-xl sm:text-2xl tabular-nums text-[#4A5D4E]"
           >
             {leafGrams}g
           </p>
         </div>
-        <div className="px-3 sm:px-5 text-center space-y-1">
-          <p className="text-[11px] tracking-[0.12em] text-[#8A8A82]">
-            润茶建议
+
+        <div className="py-4 px-3 sm:px-5 text-center space-y-1">
+          <p className="inline-flex items-center justify-center gap-1 text-[11px] tracking-[0.1em] text-[#6B6B63]">
+            <Droplets className="w-3.5 h-3.5 text-[#4A5D4E]" />
+            <span>茶器容量</span>
           </p>
-          <p className="font-serif-editorial text-xl sm:text-2xl tabular-nums text-[#1A1A18]">
-            {schedule.rinseSeconds > 0
-              ? formatDuration(schedule.rinseSeconds)
-              : '免洗茶'}
+          <p
+            data-testid="metric-volume"
+            className="font-serif-editorial text-xl sm:text-2xl tabular-nums text-[#1A1A18]"
+          >
+            {vessel.volumeMl}ml
           </p>
         </div>
       </section>
 
       <section className="bg-white border border-[#E6E5E0] px-5 py-8 sm:p-10 flex flex-col items-center space-y-7">
-        <div className="w-full flex items-center justify-between text-xs">
-          <span
-            data-testid="timer-status"
-            className={[
-              'inline-flex items-center gap-2 tracking-[0.14em] px-2.5 py-1 border',
-              session.status === 'infusion_complete' ||
-              session.status === 'session_complete'
-                ? 'border-[#4A5D4E] bg-[#EEF2EE] text-[#4A5D4E] font-medium'
-                : session.status === 'running'
-                  ? 'border-[#4A5D4E]/40 text-[#4A5D4E]'
-                  : 'border-[#E6E5E0] text-[#8A8A82]',
-            ].join(' ')}
-          >
-            {STATUS_LABELS[session.status]}
-          </span>
+        <div className="w-full flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span
+              className={[
+                'w-2 h-2 rounded-full',
+                session.status === 'running'
+                  ? 'bg-[#4A5D4E] animate-pulse'
+                  : session.status === 'infusion_complete' ||
+                      session.status === 'session_complete'
+                    ? 'bg-[#6B2D1F]'
+                    : 'bg-[#D8D7D0]',
+              ].join(' ')}
+              aria-hidden="true"
+            />
+            <span className="text-xs tracking-[0.14em] text-[#575751]">
+              {currentStep?.label}
+            </span>
+          </div>
 
           <button
             type="button"
-            onClick={() => setSoundEnabled((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 text-[#575751] hover:text-[#1A1A18] cursor-pointer"
-            aria-label={soundEnabled ? '关闭出汤提示音' : '开启出汤提示音'}
+            onClick={handleSoundToggle}
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? '关闭提示音' : '开启提示音'}
+            className="inline-flex items-center gap-1.5 text-xs text-[#575751] hover:text-[#1A1A18] transition-colors cursor-pointer"
           >
             {soundEnabled ? (
-              <Volume2 className="w-4 h-4 stroke-[1.6]" />
+              <>
+                <Volume2 className="w-3.5 h-3.5 text-[#4A5D4E]" />
+                <span>提示音开</span>
+              </>
             ) : (
-              <VolumeX className="w-4 h-4 stroke-[1.6] text-[#8A8A82]" />
+              <>
+                <VolumeX className="w-3.5 h-3.5 text-[#6B6B63]" />
+                <span>静音</span>
+              </>
             )}
-            <span className="text-[11px] tracking-[0.1em]">
-              {soundEnabled ? '提示音开' : '已静音'}
-            </span>
           </button>
         </div>
 
         <div className="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center">
           <svg
-            className="w-full h-full -rotate-90"
             viewBox="0 0 240 240"
+            className="w-full h-full -rotate-90"
             aria-hidden="true"
           >
             <circle
@@ -358,34 +476,44 @@ export function BrewingTimerPage() {
               r={radius}
               fill="none"
               stroke="#ECEBE6"
-              strokeWidth="2.5"
+              strokeWidth="3"
             />
             <circle
               cx="120"
               cy="120"
               r={radius}
               fill="none"
-              stroke="#4A5D4E"
-              strokeWidth="3"
-              strokeLinecap="round"
+              stroke={
+                session.status === 'infusion_complete' ||
+                session.status === 'session_complete'
+                  ? '#6B2D1F'
+                  : '#4A5D4E'
+              }
+              strokeWidth="3.5"
+              strokeLinecap="butt"
               strokeDasharray={circumference}
-              strokeDashoffset={dashOffset}
-              className="transition-[stroke-dashoffset] duration-500 ease-linear"
+              strokeDashoffset={strokeDashoffset}
+              className={
+                session.status === 'running'
+                  ? 'transition-[stroke-dashoffset] duration-300 ease-linear'
+                  : ''
+              }
             />
           </svg>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 space-y-2">
-            <p className="text-xs tracking-[0.16em] text-[#4A5D4E]">
-              {currentStep?.label}
-            </p>
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+            <span className="text-[11px] tracking-[0.18em] uppercase text-[#6B6B63]">
+              {currentStep?.isRinse ? '温润醒茶' : schedule.methodName}
+            </span>
             <p
               data-testid="timer-clock"
-              className="text-5xl sm:text-[56px] font-light tabular-nums tracking-[0.04em] text-[#1A1A18] leading-none"
+              aria-live="polite"
+              className="font-serif-editorial text-5xl sm:text-[54px] tabular-nums tracking-[0.06em] text-[#1A1A18] mt-1"
             >
               {formatClock(session.remainingSeconds)}
             </p>
-            <p className="text-[11px] tabular-nums tracking-[0.1em] text-[#8A8A82]">
-              本泡时长 {formatDuration(currentStep?.durationSeconds ?? 0)}
+            <p className="text-xs text-[#6B6B63] tabular-nums mt-2">
+              本步建议 {formatDuration(currentStep?.durationSeconds ?? 0)}
             </p>
           </div>
         </div>
@@ -435,7 +563,11 @@ export function BrewingTimerPage() {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={() => setSession((prev) => resetCurrentStep(prev))}
+              onClick={() =>
+                setRecord((prev) =>
+                  buildRecordFromNextSession(resetCurrentStep(prev.session)),
+                )
+              }
               className="py-2.5 px-2 border border-[#E6E5E0] text-xs tracking-[0.08em] text-[#575751] hover:border-[#1A1A18] hover:text-[#1A1A18] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -444,7 +576,11 @@ export function BrewingTimerPage() {
             <button
               type="button"
               disabled={isLastStep}
-              onClick={() => setSession((prev) => nextInfusion(prev))}
+              onClick={() =>
+                setRecord((prev) =>
+                  buildRecordFromNextSession(nextInfusion(prev.session)),
+                )
+              }
               className="py-2.5 px-2 border border-[#E6E5E0] text-xs tracking-[0.08em] text-[#575751] hover:border-[#1A1A18] hover:text-[#1A1A18] disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <SkipForward className="w-3.5 h-3.5" />
@@ -452,10 +588,14 @@ export function BrewingTimerPage() {
             </button>
             <button
               type="button"
-              onClick={() => setSession((prev) => resetSession(prev))}
-              className="py-2.5 px-2 border border-[#E6E5E0] text-xs tracking-[0.08em] text-[#575751] hover:border-[#1A1A18] hover:text-[#1A1A18] transition-colors cursor-pointer"
+              onClick={() =>
+                setRecord((prev) =>
+                  buildRecordFromNextSession(resetSession(prev.session)),
+                )
+              }
+              className="py-2.5 px-2 border border-[#E6E5E0] text-xs tracking-[0.08em] text-[#575751] hover:border-[#1A1A18] hover:text-[#1A1A18] transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              重置全部
+              <span>重置全部</span>
             </button>
           </div>
         </div>
@@ -463,10 +603,10 @@ export function BrewingTimerPage() {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[11px] tracking-[0.14em] uppercase text-[#8A8A82]">
+          <p className="text-[11px] tracking-[0.14em] uppercase text-[#6B6B63]">
             Infusion Schedule · 出汤节奏（点击可切换任意泡次）
           </p>
-          <span className="text-[11px] tabular-nums text-[#8A8A82] shrink-0 whitespace-nowrap">
+          <span className="text-[11px] tabular-nums text-[#6B6B63] shrink-0 whitespace-nowrap">
             {session.currentStepIndex + 1} / {session.steps.length}
           </span>
         </div>
@@ -479,14 +619,18 @@ export function BrewingTimerPage() {
               <button
                 key={`${step.label}-${idx}`}
                 type="button"
-                onClick={() => setSession((prev) => selectStep(prev, idx))}
+                onClick={() =>
+                  setRecord((prev) =>
+                    buildRecordFromNextSession(selectStep(prev.session, idx)),
+                  )
+                }
                 aria-current={isCurrent ? 'step' : undefined}
                 className={[
                   'p-3 border text-left transition-colors cursor-pointer space-y-1',
                   isCurrent
                     ? 'border-[#4A5D4E] bg-[#EEF2EE] text-[#1A1A18]'
                     : isPast
-                      ? 'border-[#E6E5E0] bg-[#FAFAF8] text-[#8A8A82]'
+                      ? 'border-[#E6E5E0] bg-[#FAFAF8] text-[#6B6B63]'
                       : 'border-[#E6E5E0] bg-white text-[#575751] hover:border-[#1A1A18]',
                 ].join(' ')}
               >
@@ -498,7 +642,7 @@ export function BrewingTimerPage() {
                     <Check className="w-3 h-3 text-[#4A5D4E] shrink-0" />
                   )}
                 </div>
-                <p className="text-xs tabular-nums text-[#8A8A82]">
+                <p className="text-xs tabular-nums text-[#6B6B63]">
                   {formatDuration(step.durationSeconds)}
                 </p>
               </button>
@@ -507,31 +651,34 @@ export function BrewingTimerPage() {
         </div>
       </section>
 
-      <section className="bg-[#F4F3EE] border border-[#E6E5E0] p-6 space-y-4">
-        <div className="space-y-1.5">
-          <h2 className="text-xs tracking-[0.16em] uppercase text-[#4A5D4E]">
-            润茶与冲泡要点
-          </h2>
-          <p className="text-sm leading-[1.85] text-[#1A1A18]">
+      <section className="border-t border-[#E6E5E0] pt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="space-y-2.5">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#4A5D4E]">
+            温润泡指引
+          </p>
+          <p className="text-sm leading-[1.85] text-[#575751]">
             {schedule.rinseNote}
           </p>
         </div>
 
-        {schedule.notes.length > 0 && (
-          <ul className="space-y-2 border-t border-[#E6E5E0] pt-4">
+        <div className="space-y-2.5">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#4A5D4E]">
+            冲泡要点
+          </p>
+          <ul className="space-y-2">
             {schedule.notes.map((note, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-[1.8] text-[#575751]"
+                className="text-sm leading-[1.8] text-[#575751] flex items-start gap-2.5"
               >
-                <span className="tabular-nums text-[#4A5D4E] shrink-0">
-                  0{idx + 1}
+                <span className="text-[11px] tabular-nums text-[#6B6B63] pt-1">
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span>{note}</span>
               </li>
             ))}
           </ul>
-        )}
+        </div>
       </section>
     </div>
   )

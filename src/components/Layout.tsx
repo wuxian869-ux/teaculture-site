@@ -38,7 +38,7 @@ export function Layout({ children }: LayoutProps) {
               {brandSignature.name}
             </span>
             <span className="hidden md:inline-block h-3 w-[1px] bg-[#D8D7D0]" />
-            <span className="hidden md:inline-block text-[10px] tracking-[0.22em] uppercase text-[#8A8A82]">
+            <span className="hidden md:inline-block text-[10px] tracking-[0.22em] uppercase text-[#6B6B63]">
               {brandSignature.englishName}
             </span>
           </Link>
@@ -84,14 +84,14 @@ export function Layout({ children }: LayoutProps) {
                 <p className="font-serif-editorial text-lg tracking-[0.2em] text-[#1A1A18]">
                   {brandSignature.name}
                 </p>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-[#8A8A82]">
+                <span className="text-[10px] tracking-[0.2em] uppercase text-[#6B6B63]">
                   {brandSignature.englishName}
                 </span>
               </div>
               <p className="text-sm text-[#4A5D4E] tracking-[0.14em]">
                 {brandSignature.slogan}
               </p>
-              <p className="text-xs leading-relaxed text-[#8A8A82] pt-1">
+              <p className="text-xs leading-relaxed text-[#6B6B63] pt-1">
                 {brandSignature.editorialNote}
               </p>
             </div>

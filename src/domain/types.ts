@@ -102,6 +102,7 @@ export interface TeaEntry {
   }>
   flavorTags: string[]
   originTags: string[]
+  suitableFor?: string
   curatorComment: string
   quickSpecs: QuickSpecs
   overviewParagraphs: string[]
